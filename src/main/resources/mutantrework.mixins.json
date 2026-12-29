@@ -1,0 +1,44 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mutantrework.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BiomeModificationsHandlerMixin",
+    "EndersoulFragmentMixin",
+    "HulkHammerVfxMixin",
+    "MutantAreaAttacksMixin",
+    "MutantCreeperMixin",
+    "MutantCreeperVfxMixin",
+    "MutantEndermanHeldBlocksMixin",
+    "MutantEndermanMixin",
+    "MutantEndermanScreamMixin",
+    "MutantEndermanTeleportMixin",
+    "MutantMeleeAreaMixin",
+    "MutantSkeletonMixin",
+    "MutantSnowGolemMixin",
+    "MutantZombieMixin",
+    "MutantZombieSlamVfxMixin",
+    "MutantZombieWaveMixin",
+    "SpiderPigMixin",
+    "TargetingConditionsMixin",
+    "WitherBossMixin",
+    "ZombieResurrectionMixin"
+  ],
+  "client": [
+    "MutantCreeperModelMixin",
+    "MutantEndermanModelMixin",
+    "MutantEndermanRendererMixin",
+    "MutantSkeletonCrossbowMixin",
+    "MutantSkeletonModelMixin",
+    "MutantSkeletonRendererMixin",
+    "MutantSnowGolemModelMixin",
+    "MutantZombieModelMixin",
+    "PigTiltMixin",
+    "SoundEngineMixin",
+    "SpiderPigModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

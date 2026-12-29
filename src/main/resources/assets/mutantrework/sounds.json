@@ -1,0 +1,14 @@
+{
+  "buster_shot": {
+    "subtitle": "subtitles.mutantrework.buster_shot",
+    "sounds": ["mutantrework:buster_shot"]
+  },
+  "minigun_shooting": {
+    "subtitle": "subtitles.mutantrework.minigun_shooting",
+    "sounds": [{"name": "mutantrework:minigun_shooting", "volume": 0.28, "attenuation_distance": 40}]
+  },
+  "minigun_finish": {
+    "subtitle": "subtitles.mutantrework.minigun_finish",
+    "sounds": ["mutantrework:minigun_finish"]
+  }
+}

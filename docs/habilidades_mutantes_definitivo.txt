@@ -1,0 +1,1295 @@
+MOD COMPLEMENTO DE MUTANT BEASTS
+DOCUMENTO DEFINITIVO DE HABILIDADES Y VFX
+
+Objetivo: hacer más difíciles a los mutantes.
+
+Estado de cada mutante:
+- Zombie: ya hecho. No se define aquí.
+- Esqueleto: ya hecho. Aquí solo van sus AÑADIDOS (sección 4).
+- Creeper, enderman y cerdo araña: definidos aquí, por programar.
+
+Lo marcado con (*) es un valor o detalle sugerido que se puede ajustar.
+Los bloques "VFX" son una primera propuesta visual completa, para ir refinando.
+
+
+CONTENIDO
+0. Reglas generales y guía de VFX
+1. Creeper mutante
+2. Enderman mutante
+3. Cerdo araña mutante y sus jinetes
+4. Esqueleto mutante (añadidos)
+5. Cómo se conecta todo
+6. Orden sugerido para refinar los VFX
+
+
+############################################################
+0. REGLAS GENERALES Y GUÍA DE VFX
+############################################################
+
+- TODOS los efectos visuales se hacen en VFX: portales, cadenas, rayos,
+  esferas, balizas, bengalas, glitch, avisos en el suelo, explosiones, etc.
+- Todo ataque fuerte avisa antes con luz, sonido o una marca (*).
+- Se respeta la regla mobGriefing: si está desactivada, nada rompe
+  bloques (*).
+- Opción en la configuración para reducir estática, destellos y movimiento de
+  cámara (*), por mareo o fotosensibilidad.
+
+
+GUÍA DE VFX
+-----------
+Las palabras en MAYÚSCULA de los bloques VFX dicen cómo se construye cada efecto:
+
+- CINTA: tira de geometría que sigue un movimiento, como estelas, hilos y
+  cuerdas.
+- MALLA: forma 3D simple con brillo propio, como esferas, anillos, conos y
+  cristales.
+- MARCA: dibujo sobre el suelo o la pared que sigue el relieve. No cambia
+  bloques.
+- HAZ: rayo o luz dirigida, con textura en movimiento.
+- MODELO: objeto o criatura en 3D, o una capa encima de su modelo.
+- PANTALLA: efecto o interfaz sobre la vista del jugador.
+- CÁMARA: sacudida o movimiento de la vista.
+- Partículas: chispas, polvo, humo y gotas. Acompañan, no son el efecto
+  principal.
+
+COLORES
+- Creeper: rojo redstone #FF2A1A, centro claro #FFD9C2, rojo oscuro #5A0A08 y
+  verde militar #4E5B31.
+- Enderman: morado #B026FF, lila claro #E79BFF y negro violeta #1A0026.
+- Cazadores: naranja #FF8A1F para peligro, seda #EDEDED, acero #8A9096 y cuero
+  #6B4226. El rojo #E0301E es solo para su visor, puntería, baliza y bengala.
+- Esqueleto mutante: azul #3FA9FF con centro casi blanco #DDF3FF. Solo él usa
+  azul como color principal.
+- Curación: ámbar #FFC04D en el creeper. Ningún ataque usa ese color.
+- Veneno y slime: verde #9BD42A.
+
+CÓMO SE LEE UN ATAQUE
+- 1) Aviso: muestra dónde y cuándo. 2) Golpe: rápido y brillante. 3) Impacto:
+  corto y fuerte. 4) Final: se apaga y deja ver el campo.
+- Toda MARCA de peligro se llena del borde al centro. Cuando está llena, llega
+  el golpe.
+- El daño coincide con el momento más brillante, y el tamaño visual con el área
+  real.
+
+LÍMITES
+- Brillo propio que funcione con y sin shaders. Lo de PANTALLA necesita una
+  versión simple por si choca con ellos.
+- Destellos grandes: máximo 3 por segundo.
+- Hasta 60 partículas por efecto y 400 por pelea. A más de 48 bloques se dibuja
+  una versión reducida.
+- Todo efecto se borra si el mutante muere, desaparece o el jugador se aleja.
+- El servidor decide daño y posición. El VFX solo se dibuja en cada jugador.
+
+
+############################################################
+1. CREEPER MUTANTE
+############################################################
+
+CONCEPTO
+Al principio parece un creeper mutante MILITAR. Bajo su piel falsa es en
+realidad un robot de redstone, y se descubre al llegar al 75 % de su vida.
+
+APARIENCIA INICIAL
+- Casco con antena en la cabeza.
+- Mochila en la espalda, desde donde lanza los mini creepers.
+- Accesorios en las patas, como botas blindadas y rodilleras (*).
+- Pistas sutiles (*): chispas al recibir golpes y sonidos de pistón al andar.
+
+
+FASES
+-----
+CREEPER MILITAR, del 100 % al 75 % de vida: silos, TNT pegajosa, taladros,
+drones, su cabezazo original sin espada (*) y salto con explosión, todavía sin
+la esfera (*).
+
+ROBOT DE REDSTONE, al llegar al 75 % de vida:
+- Pierde PARTE de su piel falsa y se revela que es un robot (ver ASPECTO ROBOT).
+- Desde aquí tiene blindaje por armaduras (ver 1.8).
+- El cabezazo pasa a ser con pistón y espada (ver 1.5).
+- Conserva todo lo anterior y suma la TNT rodante, la esfera de energía y las
+  antorchas reparadoras (*).
+
+SOBRECARGA, al llegar al 40 % de vida:
+- Se le cae el resto de la piel, junto con el casco, la mochila y los
+  accesorios.
+- Ataca más rápido.
+- Sin mochila, los silos, drones y taladros salen de compuertas en su espalda
+  de robot (*).
+
+VFX
+- Al 75 %: rasgaduras verdes se abren con luz roja por dentro. Trozos de piel
+  de MODELO caen y se queman como papel, y un ojo se enciende en rojo.
+- Al 40 %: onda de choque roja, sale volando el resto de la piel con el casco,
+  la mochila y las botas, y se encienden los dos ojos.
+- Sobrecarga constante: vapor por las juntas, CINTA roja corta en los ojos y
+  arcos eléctricos cada pocos segundos.
+
+
+ASPECTO ROBOT DEL CREEPER
+-------------------------
+IDEA GENERAL
+Una máquina de guerra hecha con piezas de redstone: pesada, ruidosa y algo mal
+armada. Impone por su tamaño, pero tiene detalles cómicos. Conserva la silueta
+del creeper mutante para que se reconozca al instante.
+
+CABEZA
+- Cráneo de acero oscuro con forma de cabeza de creeper y tornillos en las
+  esquinas.
+- Ojos: dos lámparas de redstone hundidas, con rejilla. Se mueven y enfocan como
+  lentes de cámara.
+- Boca: la mueca del creeper es una rejilla de horno. Se ve fuego rojo por
+  dentro y suelta humo al atacar.
+- Frente: compuerta de donde sale el pistón con la espada de hierro.
+
+CUELLO
+- Pistón a la vista, con cabezal de madera y vástago de metal. Se estira en el
+  cabezazo.
+- Dos mangueras a los lados que tiemblan con la presión.
+
+PECHO
+- Cuatro placas que se abren como una flor. Por ahí sale la TNT rodante.
+- Dentro está el NÚCLEO: un bloque de redstone suspendido entre dos bobinas de
+  cobre, girando despacio. Es su corazón.
+- Del núcleo salen líneas de redstone que recorren todo el cuerpo.
+
+ESPALDA
+- Seis tubos de lanzamiento para los mini creepers, con tapa.
+- Dos rieles donde se guardan los drones y un lanzador para los taladros.
+- Dos chimeneas cortas que sueltan vapor.
+
+PATAS
+- Cuatro patas con pistones hidráulicos y engranajes a la vista en la rodilla.
+- Pies anchos de acero con propulsores debajo, que usa en el salto.
+
+BLINDAJE
+- Cuatro placas gruesas: pecho, espalda y los dos costados. Llevan pintura verde
+  militar raspada, restos de su disfraz.
+
+MATERIALES Y COLORES
+- Acero oscuro #3B3F45, acero claro #8A9096 y cobre #B8683A en bobinas y juntas.
+- Redstone encendida #FF2A1A, redstone apagada #5A0A08 y verde militar #4E5B31.
+- Metal con rayones, óxido en las juntas y manchas de aceite. Nada brillante ni
+  nuevo.
+
+CÓMO CAMBIA CON SU VIDA
+- Del 75 % al 40 %: mitad creeper, mitad robot. Se ve media cara, un hombro, el
+  pecho y una pata. La piel que queda tiene los bordes quemados y cuelga.
+- Del 40 % al 15 %: robot completo, sin piel ni disfraz. El núcleo gira más
+  rápido.
+- Menos del 15 %: un ojo parpadea, cojea de una pata, pierde aceite y suelta humo
+  negro.
+
+DETALLES CÓMICOS
+- Una tuerca floja que gira sola en la cabeza y de vez en cuando se le cae.
+- Tras un cabezazo fallido, se acomoda la cabeza con un golpe.
+- Si pasa un rato quieto, se le escapa un chorro de vapor y mira a los lados.
+
+VFX
+- Circuitos: pulsos de luz viajan del núcleo a las patas y la cabeza, como un
+  latido. 1 por segundo con vida alta y hasta 3 con vida baja.
+- Antes de cada ataque: el pulso va hacia la parte que va a usar. Pecho para la
+  TNT, espalda para los silos, pies para el salto y cabeza para la espada.
+- Núcleo: brillo rojo con centro claro, arcos eléctricos hacia las bobinas y
+  polvo de redstone que gira a su alrededor.
+- Ojos: HAZ rojo corto y tenue hacia donde mira. Se cierra a un punto al apuntar.
+- Pasos: anillo de polvo, chorro de vapor en la rodilla y una MARCA de pisada
+  cuadrada durante 3 s.
+- Al recibir daño: chispas naranjas, la luz de esa parte falla 0,2 s y salta un
+  tornillo.
+- Calor: por debajo del 40 %, el aire ondula sobre las chimeneas y el metal junto
+  al núcleo se pone al rojo.
+- Sonido: engranajes al andar, pistones al moverse y un zumbido grave del núcleo
+  que sube de tono con menos vida.
+
+
+1.1 SILOS DE REDSTONE
+---------------------
+- La mochila lanza de 4 a 6 mini creepers (*) al suelo, donde se entierran.
+- Se cargan 3 a 4 s (*) con una luz roja que parpadea cada vez más rápido.
+- Salen disparados como cohetes hacia el jugador, uno cada 0,5 s (*).
+- Giran poco en el aire (*), así que se pueden esquivar.
+- Explotan al chocar. NO rompen bloques.
+- Romper el punto enterrado durante la carga lo desactiva (*).
+- Recarga: 15 a 20 s (*).
+
+VFX
+- Siembra: la tapa de la mochila se abre con vapor gris. Cada mini creeper sale
+  girando con una CINTA verde oliva y levanta tierra al enterrarse.
+- Carga: MARCA circular de 1,5 bloques con líneas de circuito que se encienden
+  del borde al centro. En medio, una luz roja que late de 1 a 3 veces por
+  segundo.
+- Despegue: la MARCA se abre en 4 compuertas de MALLA, sale un anillo de humo y
+  un destello naranja corto.
+- Vuelo: llama de MALLA cónica en la base, blanca por dentro y roja por fuera,
+  con una CINTA de humo de 1 s. Al apuntar, los ojos se encienden en rojo.
+- Impacto: esfera naranja que crece a 3 bloques en 0,2 s, anillo de choque en
+  el suelo y 12 chispas de redstone. Sin restos de bloques, para que se
+  entienda que no rompe.
+- Desactivado: chispas azules, humo negro y la luz se apaga.
+
+
+1.2 TNT PEGAJOSA (castigo al escudo)
+------------------------------------
+- Se activa si el jugador bloquea más de 3 explosiones con el escudo.
+- El contador se reinicia tras 15 s sin bloquear (*).
+- Lanza una TNT con slime que se pega a cualquier escudo, vanilla o de mods.
+- Mecha de 3 a 4 s (*), con pitidos cada vez más rápidos.
+- Si NO suelta el escudo: explota dentro de la hitbox del jugador, con mucho
+  daño, y el escudo se destruye.
+- Si lo suelta: el escudo se destruye igual, pero el jugador se salva si se
+  aleja.
+- Guardar el escudo en el inventario o en un cofre no evita la explosión (*).
+
+VFX
+- Vuelo: TNT de MODELO envuelta en slime verde translúcido que tiembla como
+  gelatina. Deja gotas verdes.
+- Al pegarse: el slime se estira en 5 hilos que se agarran al escudo y aparece
+  una salpicadura verde de 0,3 s.
+- Mecha: el slime pasa de verde a naranja y luego a rojo. La TNT se hincha un
+  poco con cada pitido.
+- Aviso al jugador: borde rojo suave en PANTALLA que aumenta con la mecha y un
+  icono de escudo roto.
+- Si no lo suelta: la explosión nace en el cuerpo del jugador, con esfera roja
+  y blanca de 3 bloques, trozos de escudo volando y sacudida de CÁMARA de 0,4
+  s.
+- Si lo suelta: la misma explosión, pero en el escudo del suelo, con gotas de
+  slime que se pegan 3 s y se deshacen.
+
+
+1.3 TALADROS PERFORADORES (castigo a esconderse)
+------------------------------------------------
+- Se activa si el jugador está enterrado o detrás de una pared, unos 3 s (*).
+- Dispara 3 taladros seguidos, cada uno con una TNT en su base.
+- Atraviesan las paredes y van hacia el jugador.
+- Al llegar se clavan en la pared o el suelo y explotan.
+- No destruyen los bloques que atraviesan (*).
+
+VFX
+- Aviso: una línea roja fina une la mochila con el jugador y se ve a través de
+  la pared durante 1 s.
+- Disparo: taladro de MODELO en acero con la punta girando, franjas amarillas y
+  negras, y la TNT en la base. Deja CINTA de chispas naranjas en espiral.
+- Al atravesar: MARCA de anillo incandescente en la entrada y otra en la
+  salida, con polvo del color del bloque. Se borran en 2 s y el bloque queda
+  intacto.
+- Clavado: gira 0,6 s soltando un abanico de chispas y la TNT late en rojo.
+- Impacto: explosión en cono hacia adelante, humo gris y 6 virutas de metal que
+  rebotan.
+
+
+1.4 DRONES
+----------
+- Despliega 2 o 3 drones (*) que vuelan sobre el jugador.
+- Van soltando TNT, una cada 2 s (*), con una marca donde caerá (*).
+- También sueltan mini creepers: 1 por dron (*).
+- Duran 12 s (*) y se pueden derribar con flechas (*).
+
+VFX
+- Despliegue: la antena del casco emite 3 anillos rojos y los drones salen de
+  la mochila abriendo sus brazos.
+- Vuelo: MODELO verde militar con 4 hélices en forma de discos translúcidos,
+  una luz roja frontal y un HAZ tenue que apunta al suelo.
+- Soltar TNT: MARCA de mira roja de 2 bloques que se cierra mientras la TNT
+  cae.
+- Soltar mini creeper: cae con un paracaídas pequeño verde oliva. Es distinto
+  de la TNT, para reconocerlo de un vistazo.
+- Sin energía o derribado: chispas, humo negro en espiral, caída girando y una
+  explosión pequeña sin daño.
+
+
+1.5 CABEZAZO CON PISTÓN Y ESPADA (solo en modo robot)
+-----------------------------------------------------
+Tiene un pistón con una espada de hierro pegada a la cabeza. Debe verse algo
+cómico, que es parte de la esencia del creeper.
+
+- Da un cabezazo: el pistón se extiende y golpea con la espada.
+- Hace más daño que el cabezazo original.
+- NO atrae al jugador.
+- Si falla, la cabeza vuelve rebotando como un resorte y el creeper queda
+  mareado 1 s (*).
+- El sonido del pistón avisa justo antes del golpe (*).
+
+VFX
+- Aviso: la cabeza se hunde 0,4 s en el cuerpo, sale vapor por el cuello y la
+  espada brilla en la punta.
+- Golpe: el pistón se extiende de golpe con un anillo de aire blanco y la
+  espada dibuja un arco de CINTA plateada con borde rojo.
+- Impacto: destello en cruz blanco y rojo, 8 chispas metálicas y sacudida de
+  CÁMARA de 0,2 s.
+- Si falla: el cuello se estira como resorte y rebota 3 veces, cada vez menos.
+  Tuercas y pequeñas estrellas giran sobre su cabeza 1 s.
+- Sonido: pistón al cargar, golpe metálico al acertar y un "boing" al fallar.
+
+
+1.6 SALTO CON ESFERA DE ENERGÍA
+-------------------------------
+- Salta y al caer hace una explosión que SÍ rompe bloques.
+- Deja una esfera de energía con un bloque de redstone en el centro, que
+  absorbe y hace daño continuo.
+- Radio de 6 bloques y duración de 6 s (*).
+- La atracción se vence corriendo, y romper el bloque la apaga (*).
+
+VFX
+- Aviso: las botas se encienden con llamas rojas y el suelo muestra una MARCA
+  de sombra roja donde caerá, que crece mientras baja.
+- Caída: CINTA roja en cada pata, esfera de choque de 5 bloques, grietas
+  brillantes en el suelo y restos reales de los bloques rotos.
+- Esfera: MALLA roja translúcida de 6 bloques de radio con borde más brillante
+  y arcos eléctricos por la superficie. En el centro, un bloque de redstone que
+  gira y late.
+- Absorción: partículas y polvo del suelo entran en espiral hacia el centro.
+  Así se ve hacia dónde jala.
+- Daño: cada pulso manda un arco del bloque al jugador. Dentro de la esfera la
+  vista se tiñe un poco de rojo.
+- Final: la esfera se encoge en 0,3 s y suelta un anillo. Si rompen el bloque,
+  se quiebra como vidrio rojo.
+
+
+1.7 TNT RODANTE
+---------------
+- Abre el pecho y suelta un gran bloque de TNT que rueda en LÍNEA RECTA hacia
+  el jugador. No lo persigue.
+- Sube desniveles de 1 bloque.
+- Al impactar explota y se esparce en 4 TNT más, que también explotan.
+- SÍ rompe bloques.
+- Si choca con un muro, lo rompe y también se divide (*).
+- Si no alcanza a nadie, explota a los 8 s (*).
+
+VFX
+- Aviso: el pecho se abre en 4 placas con luz roja y vapor. Una MARCA de franja
+  roja en el suelo muestra la línea recta que seguirá.
+- Rodando: bloque de TNT de MODELO de 2 x 2 bloques que gira de verdad sobre
+  sus caras. Suelta polvo del suelo en cada giro y deja quemaduras de MARCA
+  durante 4 s.
+- Peligro: la mecha echa más chispas y el bloque se aclara a blanco según pasa
+  el tiempo.
+- Impacto: explosión grande en dos pasos, primero esfera blanca y luego bola
+  naranja con humo negro, más sacudida de CÁMARA de 0,5 s.
+- División: 4 TNT pequeñas salen en arco con CINTA naranja y cada una muestra
+  su MARCA de caída.
+
+
+1.8 BLINDAJE POR ARMADURAS
+--------------------------
+- Se activa al llegar al 75 % de vida, cuando se revela el robot.
+- Las placas de armadura reducen el daño que recibe: 40 % menos (*).
+- Las placas se van rompiendo con los golpes. Son 4 (*).
+- Cada placa caída deja ver los circuitos y crea un punto débil (*).
+
+VFX
+- Aparición: las placas se despliegan desde dentro del cuerpo y encajan una por
+  una, con chispas y golpe metálico.
+- Al golpear una placa: chispas naranjas y una onda hexagonal roja en el punto
+  exacto. Indica que se redujo el daño.
+- Desgaste: grietas incandescentes en 3 etapas, para saber cuánto le falta a
+  cada placa.
+- Placa rota: sale volando como MODELO con física simple, cae humeando y
+  desaparece en 5 s.
+- Punto débil: circuitos rojos que laten y chispas azules. Los golpes ahí dan
+  un destello amarillo, para que el jugador note la diferencia.
+
+
+1.9 ANTORCHAS REPARADORAS
+-------------------------
+Reemplazan la curación que el creeper mutante ya tenía.
+
+- Son antorchas de redstone hechas en VFX, con modelo 3D.
+- Lo rodean volando como drones.
+- Cada una proyecta una luz dirigida, como una linterna, que apunta al creeper
+  y lo repara.
+- Lo hace solo de vez en cuando: cada 45 s, durante 8 s (*).
+- Son 3 y se pueden destruir para cortar la curación (*).
+
+VFX
+- Aparición: 3 antorchas de MODELO de 1 bloque salen de su espalda, con dos
+  aletas y un propulsor pequeño, y giran a su alrededor a 3 bloques.
+- Luz: HAZ cónico ámbar, estrecho en la antorcha y ancho en el creeper, con
+  polvo flotando dentro. Sigue al creeper cuando se mueve.
+- Reparación: donde toca la luz, los circuitos se vuelven a dibujar y suben
+  cruces ámbar pequeñas. El ámbar se usa solo para curar.
+- Al golpearlas: la luz parpadea y se desvía un momento.
+- Destruida: la llama se apaga, cae girando y se rompe en polvo de redstone. Su
+  HAZ se corta de inmediato.
+
+
+1.10 MUERTE
+-----------
+- Conserva la atracción y la explosión final originales.
+- Arranca y arrastra bloques de los alrededores, que empujan al jugador hacia
+  adentro.
+- Cada bloque avisa por dónde va a pasar con una línea roja, 1 s antes (*).
+- La explosión final SÍ rompe bloques.
+- No arrastra cofres ni otros bloques con contenido (*).
+
+VFX
+- Inicio: se queda rígido, el pecho se abre y el núcleo brilla de rojo a
+  blanco. Sus luces se apagan una a una.
+- Atracción: MALLA de anillos rojos que se cierran hacia él y polvo en espiral.
+  El aire se deforma un poco cerca del núcleo.
+- Aviso de bloques: MARCA de línea roja con flechas en movimiento, 1 s antes.
+  El bloque que va a salir vibra y se le iluminan los bordes.
+- Bloques en vuelo: el bloque real gira con CINTA de polvo de su propio color.
+  Al golpear al jugador suelta un destello blanco.
+- Explosión final: 0,3 s de silencio y luz que se recoge, luego esfera blanca,
+  bola roja, anillo de choque de 12 bloques y una columna de humo.
+- Restos: engranajes, tornillos y polvo de redstone que caen durante 3 s.
+
+
+ROMPE BLOQUES
+- SÍ: salto, TNT rodante y explosión final.
+- NO: silos. Tampoco TNT pegajosa, taladros ni drones (*).
+
+
+############################################################
+2. ENDERMAN MUTANTE
+############################################################
+
+CONCEPTO
+Mezcla de ladrón de dimensiones y error de la realidad, con el TERROR como
+enfoque principal.
+
+- Su aspecto NO cambia: queda igual, porque es simple y efectivo.
+- Una sola fase.
+- Mob NEUTRAL: solo ataca si lo provocan.
+
+
+2.1 APARICIÓN: EL OJO DEL AGUJERO NEGRO
+---------------------------------------
+1. Aparece una pequeña lente gravitacional con un punto negro.
+2. Al mirarlo crece hasta formar un agujero negro.
+3. Dentro aparece un ojo que mira al jugador. Es el ojo del enderman, con su
+   textura 2D y 1 píxel de grosor.
+4. El enderman mutante sale del agujero negro.
+
+- Si el jugador mira el glitch por demasiado tiempo, sale provocado y ataca.
+  Unos 5 s de mirada en total (*).
+- Si la lente en VFX no resulta, se usa una alternativa de glitch.
+
+SILENCIO Y SONIDOS DE OTRAS DIMENSIONES (solo FUERA de combate)
+- Mientras es un glitch y todavía no ataca, al tenerlo cerca desaparecen los
+  sonidos del entorno.
+- En medio de ese silencio se oyen de vez en cuando sonidos de ghast, piglins,
+  warden y sensores de sculk, y un rugido de dragón.
+- El rugido del dragón va con MUCHA distorsión y a BAJO volumen, para que no
+  sea molesto.
+- Apenas empieza el combate, regresa el sonido normal y se detienen los de
+  otras dimensiones.
+- Radio: 16 bloques (*). El sonido se apaga poco a poco al acercarse (*).
+- Los sonidos suenan cada 8 a 15 s, desde direcciones al azar (*).
+
+VFX
+- Lente: esfera negra de 0,3 bloques. A su alrededor el fondo se curva en
+  anillo con efecto de PANTALLA.
+- Alternativa sin distorsión: la misma esfera con cuadros de píxeles
+  desplazados y bordes en rojo, verde y azul que saltan 3 veces por segundo.
+- Al mirarla: crece de 0,3 a 4 bloques. Aparece un anillo de luz morado y
+  blanco que gira, más brillante de un lado. Hojas y polvo caen hacia él.
+- Si se aparta la vista: el anillo se frena y se oscurece, pero no se encoge.
+- Ojo: plano extruido de 1 píxel de grosor, de 2 bloques de ancho, con brillo
+  propio. Se abre desde una línea, busca 1 s y luego se clava en el jugador.
+- Salida: el ojo se rasga por la mitad, salen los 4 brazos agarrando el borde
+  del anillo y luego el cuerpo, con jirones negros que se despegan.
+- Cierre: el agujero se cierra en un punto con un destello morado y una onda de
+  aire que mueve la hierba.
+- Silencio: los bordes de la PANTALLA pierden algo de color al acercarse. Cada
+  sonido de otra dimensión va con un leve salto de imagen de 0,1 s.
+- Fin del silencio: el sonido regresa junto con la onda de cierre.
+
+
+2.2 GOLPE DE LAVA MORADA
+------------------------
+- Golpe común cuando el jugador está cerca.
+- Su mano se enciende como lava morada y luego golpea.
+
+VFX
+- Aviso: grietas moradas suben de los dedos al codo en 0,5 s y gotean lava
+  morada que se apaga al tocar el suelo.
+- Golpe: CINTA ancha de lava morada con centro casi blanco y borde oscuro, que
+  sigue la mano.
+- Impacto: salpicadura morada, 10 gotas en arco y una MARCA de quemadura que
+  brilla y se enfría en 2 s.
+- Con escudo: el destello es violeta y el escudo se cubre de grietas moradas
+  (ver 2.10).
+
+
+2.3 GOLPES POR PORTALES Y GRIETAS
+---------------------------------
+- Crea portales a los lados y golpea al jugador desde ahí.
+- En el mismo ataque se abren también grietas en el suelo y las paredes, de
+  donde salen más brazos a golpear, para que sea más vistoso.
+- Cada portal se abre 0,7 s antes del golpe (*).
+
+VFX
+- Portales: óvalos de 1,5 bloques con borde morado irregular y un fondo de
+  estrellas que se mueve según el ángulo. Se abren desde un punto en 0,3 s.
+- Aviso: el borde brilla y salen partículas hacia el jugador antes de cada
+  puño.
+- Grietas: MARCA de fisuras negras con luz morada por dentro, que se ramifican
+  por suelo y paredes sin romper bloques.
+- Brazos: los del portal son sólidos con la mano de lava morada. Los de las
+  grietas son más finos, de sombra, con dedos largos.
+- Golpe: CINTA morada corta y anillo de choque pequeño.
+- Final: los brazos se retiran de un tirón y los portales se cierran como un
+  párpado.
+
+
+2.4 ENDERMANS SEÑUELO
+---------------------
+- Invoca endermans transparentes con un ojo de ender en medio y efecto glitch.
+- El enderman mutante es invulnerable a todo hasta que se destruyan los
+  clones.
+- Los clones SÍ reciben flechas.
+- Son 4 (*), no se alejan más de 16 bloques (*) y desaparecen a los 30 s (*),
+  por si alguno queda atascado.
+
+VFX
+- Aparición: el cuerpo del jefe se separa en 4 copias que se deslizan hacia
+  afuera, con un corte de imagen en franjas.
+- Señuelo: MODELO negro al 35 % de opacidad con contorno morado, un ojo de
+  ender girando en el pecho y franjas del cuerpo que se desplazan a ratos.
+- Invulnerabilidad: un hilo morado une cada señuelo con el jefe, que queda
+  cubierto por una capa de píxeles. Los golpes al jefe muestran ondas grises.
+- Destruido: el ojo de ender se quiebra, el cuerpo cae en cuadros de píxeles y
+  su hilo se rompe.
+- Último señuelo: la capa del jefe estalla como vidrio y queda claro que ya es
+  vulnerable.
+
+
+2.5 CADENAS DEL VACÍO
+---------------------
+- Coloca sus manos en el suelo y aparece una zona morada bajo el jugador.
+- Si no la esquiva, unas cadenas lo sujetan 1 s, le hacen mucho daño y lo
+  dejan libre.
+- Se repite 4 veces, una por cada brazo.
+- Si una lo atrapa, las que faltan se cancelan (*).
+
+VFX
+- Aviso: el brazo se hunde en el suelo hasta el codo. Bajo el jugador aparece
+  una MARCA morada de 3 bloques que se llena del borde al centro en 1 s.
+- Lectura: la marca se fija donde aparece y no sigue al jugador. Cuando se
+  llena, es el momento del golpe.
+- Cadenas: 5 cadenas de MODELO, negras con brillo morado en los eslabones,
+  salen del borde y se cruzan arriba.
+- Si atrapan: se tensan 1 s, brillan cada vez más y estallan en fragmentos con
+  el daño.
+- Si fallan: se cierran en el aire, chocan con chispas moradas y se hunden.
+- Orden: el brazo que ya golpeó queda apagado. Así se ve cuántos faltan.
+
+
+2.6 ENDERQUINESIS (castigo a huir)
+----------------------------------
+- SOLO se activa si el jugador lleva mucho tiempo huyendo: alejándose o a más
+  de 16 bloques durante 8 s (*).
+- Carga un rayo y lo dispara. Si impacta, el jugador queda inmóvil con un
+  brillo morado.
+- Para liberarse hay que presionar rápido WASD.
+- Usa las teclas de movimiento que tenga configuradas cada jugador (*).
+- Se suelta solo a los 4 s (*).
+
+VFX
+- Carga: junta las 4 manos y se forma una esfera morada que absorbe partículas
+  durante 1,5 s. Una línea fina apunta al jugador.
+- Rayo: HAZ de 0,5 bloques con centro blanco, borde morado y dos espirales
+  alrededor.
+- Atrapado: contorno morado en el jugador, anillos que giran a su alrededor y
+  pies a poca altura del suelo.
+- Forcejeo: cada pulsación agrieta un anillo. En PANTALLA hay una barra morada
+  con las teclas del jugador.
+- Liberado: los anillos se rompen hacia afuera con una onda clara.
+
+
+2.7 RUGIDO DISTORSIONADO
+------------------------
+- Crea estática y distorsión en la pantalla y mueve la cámara del jugador.
+- Mientras ruge se invierten los controles de movimiento y la cámara. Solo los
+  vanilla: los de otros mods quedan intactos.
+- No usa ninguno de sus otros ataques mientras ruge. El peligro son los mobs
+  cercanos.
+- Duración: 4 s. Recarga: 30 s (*).
+
+VFX DEL RUGIDO: "LA REALIDAD SE ROMPE"
+Es el efecto más fuerte del enderman. Debe parecer que el grito rompe la imagen
+del juego, no solo que hace ruido. Dura 1 s de aviso, 4 s de rugido y 1 s de
+cierre.
+
+PASO 1. INHALA (1 s antes)
+- Se encorva, cruza los 4 brazos sobre el pecho y tiembla.
+- Todo es absorbido hacia su boca: polvo, hojas, partículas y líneas de luz
+  morada.
+- La luz alrededor baja y los colores se apagan un poco.
+- Las venas moradas de su cuerpo se encienden desde las manos hasta la garganta.
+
+PASO 2. EL CORTE (0,15 s)
+- Silencio total y la imagen de él se congela un instante.
+- Una línea blanca y morada cruza su boca. Es la señal de que ya empieza.
+
+PASO 3. EL GRITO (4 s)
+Él:
+- Abre los 4 brazos de golpe y la mandíbula se abre más de lo posible, en dos
+  tirones.
+- Dentro de la boca no hay garganta: hay un vacío con estrellas y el anillo
+  morado del agujero negro de su aparición.
+- Su cuerpo se desfasa: tres copias en rojo, verde y azul vibran a los lados y
+  algunas franjas de su cuerpo se desplazan.
+- Los ojos dejan CINTAS moradas que suben temblando.
+
+El aire:
+- Tres ondas grandes, una cada 1,3 s: esferas de MALLA que crecen hasta 20
+  bloques y deforman lo que hay detrás.
+- Entre onda y onda, anillos finos salen de la boca en forma de cono.
+- Se abren grietas en el aire a su alrededor, como vidrio roto. Por ellas se ve
+  el vacío y se cierran al terminar.
+- Cuadros de píxeles se despegan del aire y flotan hacia afuera.
+
+El suelo:
+- Cada onda levanta un anillo de polvo y piedritas que quedan suspendidas 0,3 s
+  y caen.
+- MARCA de grietas moradas que nacen en sus pies y llegan a 8 bloques. No rompe
+  bloques.
+- La hierba y las hojas se doblan hacia afuera.
+
+La pantalla del jugador:
+- Al pasar cada onda, la imagen se curva como una lente y vuelve a su lugar.
+- Entre ondas: estática fina, franjas horizontales que se corren y colores
+  separados en rojo, verde y azul, más fuertes en los bordes.
+- Los bordes se agrietan como un vidrio, un poco más con cada onda.
+- En la segunda onda, su silueta aparece 0,2 s dentro de la estática, más cerca
+  de lo que está.
+- La cámara es arrastrada con suavidad hacia un lado y otro.
+- El centro queda más limpio, para ver a los otros mobs y poder moverse.
+
+PASO 4. SE CIERRA (1 s)
+- La boca se cierra de golpe y las grietas del aire son absorbidas hacia él.
+- El vidrio de los bordes se rompe, cae y deja la pantalla limpia.
+- Los controles vuelven a la normalidad en ese mismo momento, para que se
+  entienda.
+- Queda humo morado saliendo de su boca y él respira pesado 1 s.
+
+SONIDO
+- Inhalación al revés, silencio, y luego el grito en tres capas: agudo, grave y
+  una muy distorsionada.
+- Con cada onda, los demás sonidos se ahogan medio segundo.
+- Al final, un pitido leve que se apaga en 1 s.
+
+SEGÚN LA DISTANCIA
+- A menos de 10 bloques: efecto completo.
+- De 10 a 20 bloques: la mitad de fuerte y sin grietas en los bordes.
+- A más de 20 bloques: solo se ven las ondas, sin efecto en la pantalla ni en los
+  controles (*).
+
+VERSIÓN SIMPLE, con shaders o efectos reducidos
+- Sin curvar la imagen ni mover la cámara.
+- Quedan las ondas de MALLA, las tres copias de color, las grietas del aire y un
+  borde morado con flechas giradas que avisa de los controles invertidos.
+- Nunca usa destellos de pantalla completa.
+
+
+2.8 SECUESTRO POR PORTAL (castigo a esconderse)
+-----------------------------------------------
+- Se activa si el jugador está detrás de una pared, enterrado o en el AGUA.
+- Crea un portal, lo agarra y lo mete en él para llevarlo a su lado.
+- Tarda unos 3 s en activarse (*) y el portal avisa 1 s antes (*).
+- Lo saca siempre a un lugar seco (*).
+
+VFX
+- Aviso: la luz junto al jugador baja y se abre un portal de 2 bloques. Primero
+  asoman los dedos en el borde.
+- Agarre: el brazo sale con CINTA negra y morada y deja un contorno de mano en
+  el jugador.
+- Traslado: túnel morado de estrellas en PANTALLA durante 0,4 s, sin destellos.
+- Salida: un segundo portal junto al enderman suelta al jugador con humo
+  morado.
+- En el agua: burbujas moradas y un remolino alrededor del portal. Al salir, el
+  agua que lo acompaña cae al suelo.
+
+
+2.9 PASIVA: PORTAL DE RETORNO
+-----------------------------
+- Es inmune a las flechas. Al dispararle, crea un portal en la trayectoria y
+  regresa el disparo al jugador.
+- Está SIEMPRE activa y regresa todas las flechas, sin importar cuántas sean.
+- La flecha vuelve con el mismo daño y los mismos efectos.
+- Va hacia donde estaba el jugador al disparar, así que se puede esquivar.
+- Si llegan muchas juntas, comparten un portal más grande.
+- También funciona con flechas de mods, tridentes y otros proyectiles.
+- Los clones NO la tienen.
+
+VFX
+- Portal: disco morado fino de 1 bloque que se abre justo delante de la flecha,
+  con borde brillante y estrellas dentro.
+- Entrada: ondas circulares en el disco, como al tocar agua.
+- Regreso: la misma flecha sale por el portal con CINTA morada, para que se
+  distinga de las demás.
+- Muchas flechas: un solo disco de hasta 4 bloques, con una onda por flecha.
+- El enderman no se mueve ni mira la flecha. Eso muestra que es una pasiva.
+
+
+2.10 PASIVA: ROMPEGUARDIA
+-------------------------
+- Cada golpe propio que se bloquea con el escudo lo deja inutilizable por un
+  tiempo, como un hacha: 5 s (*).
+
+VFX
+- Bloqueo: destello violeta en forma de media luna y grietas moradas sobre el
+  escudo de MODELO.
+- Desactivado: el escudo se ve apagado, con glitch leve y humo morado durante
+  los 5 s.
+- Recuperado: las grietas se cierran y hay un brillo blanco corto.
+
+
+2.11 BLOQUES ROBADOS
+--------------------
+- Lanza trozos de bloques de otras dimensiones: Nether, End y Deep Dark.
+- Solo hacen daño. No aplican efectos.
+- No colocan ni rompen bloques al caer (*).
+
+VFX
+- Robo: abre una grieta en el aire, mete la mano y saca el trozo. Por la grieta
+  se ve el color de esa dimensión.
+- Trozos: grupos de 4 a 6 bloques flotando. Nether con brasas naranjas, End con
+  polvo amarillo pálido y Deep Dark con brillo turquesa.
+- Vuelo: gira con CINTA del color de su dimensión y una MARCA circular avisa
+  dónde cae.
+- Impacto: se rompe en fragmentos que se deshacen en píxeles. El color es solo
+  visual, porque no aplica efectos.
+
+
+2.12 FALSO JUGADOR
+------------------
+- Crea una copia del jugador que camina mal y con la cabeza torcida.
+- Hace SOLO ataques vanilla, para evitar crasheos con armas de mods.
+- Copia el aspecto del jugador, pero su equipo siempre es vanilla. Un arma o
+  armadura de mod se muestra como una de hierro (*).
+- Tiene 20 de vida, dura 20 s y no suelta nada (*).
+- Solo hay una copia a la vez (*).
+
+VFX
+- Aparición: una silueta de píxeles copia la pose del jugador y se rellena de
+  abajo hacia arriba.
+- Aspecto: MODELO con la piel del jugador, algo descolorida, ojos morados
+  tenues y cabeza inclinada 25 grados.
+- Movimiento: se traba a ratos y salta unos centímetros, como si perdiera
+  cuadros. Sus huellas dejan píxeles morados.
+- Ataque: usa la animación vanilla con una CINTA gris y morada.
+- Destruido: se queda en pose de T un instante y se deshace en cuadros.
+
+
+2.13 TELETRANSPORTE E IMÁGENES RESIDUALES
+-----------------------------------------
+- Conserva su teletransporte original.
+- A veces, durante un tiempo, se mueve dejando atrás imágenes residuales, como
+  si hiciera muchos teletransportes seguidos.
+- Dura 5 s, con 25 s de recarga (*).
+- Las imágenes son solo visuales: no golpean ni bloquean (*).
+
+VFX
+- Teletransporte original: conserva sus partículas y suma un corte vertical
+  morado de 0,2 s en la salida y en la llegada.
+- Imágenes residuales: copias del MODELO en su pose exacta, una cada 0,15 s,
+  que duran 0,8 s.
+- Color: la más nueva al 50 % de opacidad y las viejas cada vez más moradas y
+  transparentes. Máximo 6 a la vez.
+- El real se distingue porque sus ojos dejan una CINTA morada.
+
+
+2.14 MUERTE
+-----------
+- Ya no hace levitar entidades. Ahora empuja hacia todos lados, como un campo
+  de fuerza.
+- Mientras muere aparece el efecto 3D de los cines y televisores antiguos: su
+  imagen separada en rojo, verde y azul.
+- Al morir del todo, su modelo desaparece y queda una réplica de cristales que
+  se rompe y cae al suelo.
+
+VFX
+- Campo de fuerza: esfera de MALLA morada casi invisible que late. Cada empuje
+  suelta un anillo por el suelo que levanta polvo.
+- Efecto 3D antiguo: el MODELO se dibuja 3 veces, en rojo, verde y azul, con
+  separación que crece de 0 a 0,5 bloques en 3 s.
+- Desaparición: las 3 imágenes se juntan de golpe, hay un destello blanco
+  pequeño y el modelo ya no está.
+- Réplica: cristal morado translúcido con su última pose y luz dentro. Queda
+  quieta 1 s en silencio.
+- Ruptura: una grieta baja de la cabeza a los pies. Se parte en unos 40
+  fragmentos de MODELO que caen, rebotan y tintinean.
+- Final: los fragmentos se apagan y desaparecen en 5 s.
+
+
+############################################################
+3. CERDO ARAÑA MUTANTE Y SUS JINETES
+############################################################
+
+CONCEPTO
+Cerdos araña montados por esqueletos cazadores, aprendices del esqueleto
+mutante. Siempre aparecen 3 cerdos araña, cada uno con su jinete.
+
+- El cerdo araña es NEUTRAL.
+- El jinete es HOSTIL. Mientras lo monte, los dos pelean juntos (*).
+
+
+3.1 ASPECTO
+-----------
+Cerdo araña:
+- Algunas partes de armadura de acero, sujetas con correas de cuero.
+- Silla de montar.
+
+Jinete: CAZADOR MODERNO
+Esqueleto vanilla delgado, con los huesos a la vista y equipo de cazador
+moderno. Parte de la imagen de referencia, SIN el tambor.
+
+De la referencia se toma:
+- Capucha oscura que cubre la cabeza y el cuello.
+- Banda en la frente.
+- Correa de cuero cruzada en el pecho.
+- Carcaj grande en la espalda, lleno de virotes que asoman sobre el hombro.
+- Cinturón con hebilla y tela rasgada color vino que cuelga.
+- Brazaletes en las muñecas y cuchillo en la cadera.
+
+Versión moderna de cada pieza (*):
+- La banda sostiene un visor nocturno de un solo ojo. De ahí sale la luz roja
+  que los delata.
+- La correa del pecho lleva bolsillos, una radio pequeña y una bengala.
+- El carcaj es rígido, de acero y cuero, con virotes de punta metálica.
+- La ballesta es de poleas, de acero oscuro, con mira y linterna.
+- Los brazaletes, una hombrera, las rodilleras y las placas de las canillas son
+  de acero gastado, con correas de cuero.
+- El cuchillo es de caza, con funda.
+- La tela rasgada se conserva, para que no parezca un soldado limpio.
+
+Colores (*): hueso #E3D3A4, capucha gris carbón #33363B, tela vino #6E2A2E,
+cuero #6B4226 y acero #8A9096.
+
+Cómo distinguir a los tres de un vistazo (*):
+- Tirador: mira larga en la ballesta y el carcaj más grande.
+- Trampero: cepos colgando del cinturón y rollos de cuerda en la espalda.
+- Embestidor: más acero en pecho y hombros, y la lanza fija bajo la ballesta.
+
+- Va sujeto a la silla con correas, por eso no se cae de cabeza (*).
+
+VFX
+- Acero: reflejo suave que recorre las placas cuando se mueve. Sin brillo
+  propio, para que el jugador note que es metal real.
+- Correas y hebillas: se mueven un poco con cada paso, con sonido de cuero y
+  metal.
+- Vida baja: placas abolladas y grietas a partir del 50 %, y correas sueltas al
+  15 %. Avisa que ya se puede usar el arpón.
+
+
+3.2 MOVIMIENTO EN PAREDES Y TECHOS
+----------------------------------
+- El cerdo araña se adapta a la superficie y gira su cuerpo como una araña de
+  verdad.
+- Puede estar de lado en una pared o de cabeza en el techo de una cueva.
+- El jinete gira junto con él.
+- El cambio entre suelo, pared y techo es una animación suave, sin saltos (*).
+
+VFX
+- Pasos: cada pata deja una MARCA pequeña de seda que dura 2 s y polvo del
+  color del bloque.
+- Cambio de superficie: el cuerpo gira en 0,3 s mientras las patas buscan apoyo
+  una por una.
+- En el techo: caen polvo y piedritas debajo. Sirve de aviso para quien mira al
+  suelo.
+
+
+3.3 ESCONDITE
+-------------
+- Mientras no hayan visto al jugador, cuelgan del techo con una cuerda de
+  araña.
+- También pueden colgar de los árboles o estar en otros lugares ocultos.
+- Una luz roja los delata.
+
+ESPANTARLOS DESDE LEJOS
+- Si el jugador dispara desde lejos sin ser visto, el cerdo cae con su jinete,
+  se esconden en el suelo y despawnean.
+- Así se evita la pelea, pero se pierde la posibilidad de montar uno.
+- Huyen los 3 y no sueltan nada (*). Distancia mínima: 20 bloques (*).
+
+SI ENCUENTRAN AL JUGADOR
+- Se descuelgan, empieza el combate y sueltan la primera baliza.
+
+VFX
+- Cuerda: CINTA blanca fina con brillo suave, que se balancea y se tensa con el
+  peso.
+- Luz roja: punto brillante con halo de 0,5 bloques en el visor del jinete y un
+  HAZ rojo muy tenue que barre despacio la zona.
+- Al ver al jugador: el HAZ se clava en él, se vuelve intenso y los ojos del
+  cerdo se encienden.
+- Descuelgue: la cuerda se corta con un latigazo blanco y caen con un anillo de
+  polvo.
+- Espantado: caen de espaldas, escarban en 1 s con mucha tierra y queda un
+  montículo de MARCA que se borra en 3 s.
+
+
+3.4 LA BALIZA
+-------------
+- La sueltan apenas inicia el combate y también cuando muere un jinete.
+- Al iniciar es una sola para los 3 (*).
+- A los 10 s dispara una bengala al cielo, que llama desde lejos al esqueleto
+  mutante (ver sección 4).
+- Si se destruye antes, la bengala no se dispara.
+- Se rompe con unos 4 golpes o 2 flechas (*).
+
+VFX
+- Baliza: MODELO de acero de 1 bloque con 3 patas que se clavan en el suelo y
+  una lámpara roja que gira.
+- Cuenta: 10 luces en el borde se encienden una por segundo. La lámpara gira
+  cada vez más rápido.
+- Al golpearla: chispas, abolladuras y luz que falla.
+- Destruida: se dobla, suelta humo blanco y la lámpara se apaga.
+- Bengala: sube con CINTA roja y humo rosado, estalla a 40 bloques en una luz
+  roja que tiñe la zona y baja despacio.
+
+
+3.5 ATAQUES DE LOS JINETES
+--------------------------
+REGLA: ningún ataque inmoviliza. En su lugar, vuelven más vulnerable al
+jugador.
+
+Presa herida: el jugador recibe 20 % más de daño durante 6 s. No se acumula y se
+quita bebiendo leche.
+
+TIRADOR, de lejos
+- Virote marcador: hace brillar al jugador y aplica Presa herida. Los otros dos
+  van más rápido hacia él.
+- Lluvia de virotes: unas marcas en el suelo muestran dónde caen.
+- Disparo cargado: una línea roja apunta 1,5 s y luego sale un virote muy
+  fuerte.
+- Virote explosivo: se clava en el suelo, parpadea y explota a los 2 s. No rompe
+  bloques (*).
+- Virote de rebote: rebota en paredes y techos, hasta 3 veces (*).
+
+TRAMPERO, controla el terreno
+- Cepo de hueso: muerde al pisarlo, hace daño y aplica Presa herida.
+- Tronco péndulo: al pisar un hilo visible, un tronco con púas cruza la zona y
+  empuja.
+- Jaula de púas: salen estacas de hueso del suelo en línea hacia el jugador. No
+  lo encierran, solo hacen daño.
+
+EMBESTIDOR, de cerca
+- Carga con lanza: la lleva fija bajo la ballesta, como una bayoneta. Carga en
+  línea recta y, si choca contra una pared, queda aturdido 3 s.
+- Barrido: gira y aleja a los que estén cerca.
+- Relevo: salta de su cerdo, golpea desde el aire y el cerdo lo recoge al caer.
+  Mientras está en el aire sigue compartiendo la vida con el cerdo (*).
+
+VFX
+- Presa herida: 3 marcas de garra naranjas sobre el jugador, gotas naranjas al
+  moverse y borde naranja leve en PANTALLA.
+
+TIRADOR
+- Virote marcador: CINTA naranja y, al acertar, una mira de caza que gira sobre
+  el jugador con su contorno brillante.
+- Lluvia de virotes: disparo al cielo con destello, MARCAS naranjas de 1 bloque
+  que se cierran y virotes que caen con líneas blancas.
+- Disparo cargado: línea roja que se afina hasta quedar fija, destello en la
+  ballesta y CINTA blanca recta con anillos de aire.
+- Virote explosivo: punta roja que late 2 s, MARCA del radio y explosión
+  naranja pequeña con humo.
+- Virote de rebote: CINTA blanca con chispas en cada rebote y una línea corta
+  que muestra la dirección siguiente.
+
+TRAMPERO
+- Cepo de hueso: dientes de MODELO medio enterrados con un brillo breve cada 2
+  s. Al cerrarse, destello blanco y astillas de hueso.
+- Tronco péndulo: hilo blanco con brillo, crujido de cuerdas y tronco con púas
+  que deja una CINTA de aire. MARCA de franja en su recorrido.
+- Jaula de púas: grietas claras avanzan hacia el jugador y 0,4 s después salen
+  estacas de hueso en fila, con polvo y astillas.
+
+EMBESTIDOR
+- Carga con lanza: el cerdo raspa el suelo 0,8 s, la punta brilla y una MARCA
+  de franja muestra el camino. En carrera, cono de aire blanco y polvo.
+- Choque contra la pared: grietas de MARCA, trozos de polvo y estrellas girando
+  3 s sobre ambos.
+- Barrido: CINTA circular blanca y naranja de 360 grados con un anillo de
+  polvo.
+- Relevo: salto con anillo de aire, silueta a contraluz, golpe con CINTA
+  vertical y sombra de MARCA donde caerá.
+
+
+3.6 ATAQUES DEL CERDO ARAÑA
+---------------------------
+- Escupitajo venenoso: deja un charco que aplica Presa herida al pisarlo.
+- Salto aplastante: una sombra marca dónde cae.
+- Emboscada desde el techo: camina de cabeza y se deja caer sobre el jugador.
+  Una flecha lo tumba.
+- Colmillazo: golpe hacia arriba que levanta al jugador.
+- Tirón de seda: acerca al jugador con un hilo que se corta con la espada.
+
+VFX
+- Escupitajo venenoso: bola verde de seda y veneno con gotas. Deja un charco de
+  MARCA de 2,5 bloques con burbujas durante 6 s.
+- Salto aplastante: sombra que crece en el suelo, caída con líneas de aire y
+  anillo de polvo de 4 bloques.
+- Emboscada desde el techo: caen piedritas y un hilo de seda 0,7 s antes. Al
+  caer, las patas se abren y hay un golpe de polvo.
+- Colmillazo: destello en los colmillos y CINTA blanca hacia arriba en forma de
+  gancho.
+- Tirón de seda: CINTA blanca trenzada que se tensa y vibra. Al cortarla, las
+  puntas se enrollan y sueltan hebras.
+
+
+3.7 ATAQUE EN EQUIPO: LA CACERÍA
+--------------------------------
+Solo con los 3 vivos, cada 40 s (*). No empieza durante el QTE del arpón.
+1. El tirador marca al jugador.
+2. Los cerdos lo rodean, por el suelo, las paredes o el techo, y tienden hilos
+   que hacen daño al cruzarlos, pero no lo detienen.
+3. El trampero pone cepos en las salidas.
+4. El embestidor carga por el centro.
+Se rompe golpeando a cualquiera antes de la carga.
+
+VFX
+- Señal: los 3 jinetes levantan la ballesta y un hilo de luz naranja los une
+  durante 1 s.
+- Cerco: CINTAS de seda entre los 3 cerdos, a dos alturas, con brillo naranja
+  que recorre los hilos.
+- Cruzar un hilo: corte naranja, chispas y el hilo se rompe en hebras.
+- Carga final: la MARCA de franja cruza todo el centro y se llena en 1 s.
+- Interrumpida: los hilos se queman desde el jinete golpeado hacia los otros
+  dos.
+
+
+3.8 SEPARAR AL JINETE CON EL ARPÓN
+----------------------------------
+- El jinete no se puede matar por separado con armas normales ni de mods.
+- Jinete y cerdo comparten la vida. Si llega a 0, mueren los dos.
+- Hace falta la ballesta con arpón (sección 4) y que el jinete tenga 15 % de su
+  vida máxima o menos.
+
+QTE:
+- Presionar rápido clic izquierdo para jalar fuerte y soltar al jinete.
+- 5 s y unas 25 pulsaciones (*).
+- No se puede cambiar de slot ni tirar el objeto. Tampoco abrir el inventario
+  ni pasar la ballesta a la otra mano (*).
+- El jugador es vulnerable a todo tipo de ataques, así que conviene ocuparse
+  antes de los demás mobs.
+
+SI FALLA, O SI EL JINETE TIENE MÁS DEL 15 % DE VIDA:
+1. El cerdo atrapa el arpón y lo clava en el suelo.
+2. Se da la vuelta y jala de la cuerda, atrayendo al jugador.
+3. Le da una gran patada con mucho daño y mucho empuje.
+
+SI LO LOGRA:
+- El jinete sale del cerdo con la vida que le queda.
+- El cerdo queda libre, débil y sin silla.
+
+VFX
+- Disparo: arpón de MODELO con cuerda trenzada en CINTA, que se curva y luego
+  se tensa.
+- Enganche: destello blanco en la armadura del jinete y correas que empiezan a
+  soltarse.
+- QTE: la cuerda pasa de blanca a naranja con la tensión y vibra con cada clic.
+  En PANTALLA, una barra con el jinete de un lado y el jugador del otro.
+- Éxito: las correas se rompen una por una, el jinete sale volando con CINTA
+  blanca y la silla cae hecha pedazos.
+- Fallo: el cerdo muerde el arpón con chispas, lo clava y salen grietas de
+  MARCA. La cuerda se pone roja y arrastra al jugador con surcos de polvo.
+- Patada: 0,5 s de aviso con las patas brillando, luego anillo de aire,
+  destello en estrella y sacudida de CÁMARA de 0,5 s.
+
+
+3.9 EL JINETE QUE HUYE
+----------------------
+- Se coloca una baliza en la espalda y huye mientras llama al esqueleto
+  mutante.
+- Ya separado, se puede matar con cualquier arma (*).
+- Su baliza tarda 20 s (*). Si muere antes, no se dispara ni suelta otra (*).
+- Si el esqueleto mutante aparece, ruge. El cerdo araña se asusta, desmonta a la
+  fuerza al jugador y huye hasta despawnear.
+
+VFX
+- Baliza en la espalda: luz roja que gira y un HAZ rojo delgado hacia el cielo,
+  para poder seguirlo entre los árboles.
+- Huida: huellas de MARCA, polvo al correr y placas de acero que se le van
+  cayendo.
+- Cuenta: el HAZ late más rápido en los últimos 5 s.
+- Muerto a tiempo: la baliza chisporrotea y el HAZ se corta de arriba hacia
+  abajo.
+- Cerdo asustado: pupilas pequeñas, sudor y temblor. Tira al jugador con polvo
+  y huye dejando seda suelta.
+
+
+3.10 DOMESTICAR Y MONTAR
+------------------------
+1. Lanzarle una poción arrojadiza de curación.
+2. Darle de comer 1 chuleta cruda.
+3. Ponerle una silla de montar.
+
+- Mientras está débil, los demás mobs lo ignoran (*).
+- Cuando todos los jinetes han muerto y la pelea ha terminado, queda
+  totalmente disponible para domesticar y NUNCA se pierde.
+
+DOS JUGADORES A LA VEZ
+- El cerdo araña admite 2 jugadores montados al mismo tiempo.
+- Basta una sola silla (*).
+- El de adelante maneja y el de atrás puede usar armas u objetos (*).
+- Domesticado también camina por paredes y techos con los dos encima (*).
+- Opción para que la cámara no gire al caminar de cabeza (*), por mareo.
+
+VFX
+- Débil: respira pesado, cabeza baja y nubes pequeñas de polvo. Un brillo
+  rosado tenue avisa que se le puede curar.
+- Poción: la salpicadura rosada sube en espiral por las patas y cierra las
+  heridas.
+- Chuleta: migas, corazones de MALLA y ojos que pasan de rojo a su color
+  normal.
+- Silla: brillo en las correas al ajustarse, con golpe de cuero.
+- Montado: los pasos en paredes brillan en blanco, y al saltar deja CINTA de
+  seda. Sin rojo ni naranja, para mostrar que ya es aliado.
+
+
+############################################################
+4. ESQUELETO MUTANTE (AÑADIDOS)
+############################################################
+
+El esqueleto mutante ya está hecho y conserva todo lo que tiene. Esto se suma.
+
+Es el cazador MÁS FUERTE de todos y el más táctico: el maestro de los jinetes.
+
+
+ASPECTO
+-------
+Su diseño no está terminado, pero esto es FIJO y no se debe cambiar:
+- Una capucha cubre su cráneo y su rostro, y crea una sombra densa.
+- Al detectar al jugador, UNA de sus cuencas se ilumina con un brillo azul.
+- De esa cuenca sale una llama azul delgada que sube.
+- Su estilo es muy táctico.
+
+El resto del diseño queda abierto.
+
+VFX
+- Sombra: interior de la capucha negro casi total. Ni la luz del día ni una
+  antorcha dejan ver el rostro. Solo se insinúa el borde de la mandíbula (*).
+- Detección: un punto azul nace en el fondo de la cuenca, se abre en 0,3 s y
+  suelta un destello corto. La otra cuenca sigue a oscuras.
+- Llama: CINTA vertical fina de 0,6 bloques, blanca en la base, azul en medio y
+  transparente en la punta. Sale por el borde de la capucha y ondula.
+- Movimiento: al correr o girar, la llama se inclina hacia atrás y deja una
+  estela azul de 0,4 s.
+- Luz: tiñe de azul solo el borde interior de la capucha, sin revelar la cara.
+- Si pierde al jugador: la llama baja y el punto se apaga en 1 s.
+
+
+4.1 LLEGADA CON LA BENGALA
+--------------------------
+No está observando la pelea: la bengala lo llama desde lejos.
+1. La bengala sube y empieza a caer.
+2. El esqueleto mutante, que es invisible, la atrapa con su mano.
+3. La apaga y se revela.
+4. Entra al combate.
+
+- Solo viene uno por pelea, aunque se disparen varias bengalas (*).
+
+VFX
+- Caída: la bengala baja con humo rojo e ilumina la zona.
+- Mano invisible: la bengala se detiene de golpe en el aire. El humo rodea la
+  forma de unos dedos y del brazo.
+- Apagado: el puño se cierra, saltan chispas y todo queda oscuro 0,5 s.
+- Revelación: usa la animación de salida de la invisibilidad (ver 4.4), pero
+  empieza en la mano que atrapó la bengala. Lo último en aparecer es la
+  capucha, y dentro se enciende la cuenca azul.
+- Bengala no atrapada: si ya hay un maestro en la pelea, solo se apaga en el
+  suelo.
+
+
+4.2 RUGIDO
+----------
+- Al aparecer, ruge. Si el jugador va montado en un cerdo araña durante la
+  pelea, el cerdo se asusta, lo desmonta y huye (ver 3.9).
+- Un cerdo domesticado después de terminar la pelea no se pierde.
+
+VFX
+- Rugido: ondas de MALLA color hueso, polvo en anillos y hojas que salen
+  volando.
+- PANTALLA: solo una sacudida corta de CÁMARA. Sin estática, para no
+  confundirlo con el rugido del enderman.
+- Cerdo araña: una onda roja lo recorre y empieza su efecto de susto (ver 3.9).
+
+
+4.3 BOTÍN: BALLESTA CON ARPÓN
+-----------------------------
+- La suelta al morir.
+- Sirve para jalar mobs hacia el jugador.
+- Es la única forma de separar al jinete del cerdo araña.
+- No jala jefes ni otros mutantes (*).
+- Recarga de 10 s (*).
+
+VFX
+- Al caer: la ballesta queda clavada en el suelo con un HAZ blanco suave y
+  brillo en el arpón.
+- Disparo: retroceso, anillo de aire y cuerda de CINTA.
+- Jalar un mob: la cuerda se tensa, el mob deja surcos de polvo y se suelta con
+  un chasquido.
+- Objetivo inmune: el arpón rebota con chispas grises.
+- Recarga: la cuerda se enrolla en la ballesta durante los 10 s.
+
+
+4.4 ENTRAR Y SALIR DE LA INVISIBILIDAD
+--------------------------------------
+Es un camuflaje táctico, no magia: movimientos cortos, precisos y silenciosos.
+
+ENTRAR (1,2 s) (*)
+1. Se agacha sobre una rodilla, baja la cabeza y recoge el arma contra el
+   cuerpo.
+2. Con dos dedos se ajusta el borde de la capucha.
+3. La llama azul se encoge y la cuenca se apaga. Es la señal de que va a
+   desaparecer.
+4. El camuflaje baja desde la capucha hasta los pies.
+5. Da un paso lateral cuando ya casi no se ve, para que no se sepa hacia dónde
+   fue.
+
+SALIR (0,8 s) (*)
+1. Se enciende primero la cuenca azul, sola en el aire, con su llama.
+2. Aparece el arma, ya apuntando.
+3. El camuflaje se retira desde el arma hacia el cuerpo y termina en los pies.
+4. La tela de la capucha ondea, sin destapar el rostro, y él queda en guardia.
+
+MIENTRAS ES INVISIBLE (*)
+- Se nota si se mira con atención: aire algo deformado en su contorno, huellas,
+  hierba que se dobla y gotas de lluvia que chocan con él.
+- El humo y el agua dibujan su silueta.
+- Quieto es casi imposible de ver. Al correr se nota más.
+
+Aquí solo se describe la animación. Cuándo la usa en combate ya está definido.
+
+VFX
+- Camuflaje al entrar: el MODELO se cubre de placas hexagonales pequeñas que se
+  vuelven transparentes una tras otra. Un borde azul fino marca hasta dónde
+  llega.
+- Últimos restos: 6 hexágonos azules flotan en su lugar y se apagan en 0,3 s.
+- Invisible: contorno que deforma el fondo con efecto de PANTALLA. La versión
+  simple usa un MODELO al 5 % de opacidad con borde gris.
+- Huellas: MARCA de pisada que se borra en 3 s.
+- Al salir: la cuenca suelta un destello azul y los hexágonos se apagan desde el
+  arma hacia afuera, con chispas azules pequeñas.
+- Sonido: roce de tela y un zumbido que baja al entrar. Al salir, un chasquido
+  seco y el soplo de la llama.
+
+
+############################################################
+5. CÓMO SE CONECTA TODO
+############################################################
+
+1. El jugador encuentra a los 3 cazadores y deja que la bengala se dispare.
+2. Llega el esqueleto mutante. Al vencerlo consigue la ballesta con arpón.
+3. En otra cacería destruye las balizas y usa el arpón para quitar a un jinete.
+4. Cura, alimenta y ensilla al cerdo araña.
+5. Ya tiene una montura para dos jugadores que camina por paredes y techos.
+
+
+############################################################
+6. ORDEN SUGERIDO PARA REFINAR LOS VFX
+############################################################
+
+- Primero la base que se repite: CINTA, MARCA, HAZ, anillo de choque y
+  explosión. Con eso sale la mayoría de los ataques.
+- Segundo, el efecto estrella de cada mutante: revelación del robot (creeper),
+  agujero negro y ojo (enderman), bengala y mano invisible (esqueleto).
+- Tercero, lo más difícil: caminar por techos, distorsión de PANTALLA y réplica
+  de cristal.
+- Al final, sonidos, sacudidas y ajuste de cantidad de partículas.
+
+Para refinar cada efecto conviene decidir: tamaño, duración, color principal,
+qué se ve primero y una referencia en imagen o video.

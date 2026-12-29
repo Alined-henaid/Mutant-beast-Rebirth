@@ -1,0 +1,115 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources { srcDir('src/generated/resources'); exclude('**/.cache') }
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+    runs {
+        client {
+            client()
+            programArguments.addAll '--username', 'Dev', '--width', '1280', '--height', '680'
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer { type = 'gameTestServer' }
+        // Cliente con todos los mods de la instancia (mods_dir), en una carpeta aparte
+        pack {
+            client()
+            gameDirectory = file('run/pack')
+            programArguments.addAll '--username', 'Dev', '--width', '1280', '--height', '680'
+        }
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            jvmArgument '-Xmx4G'
+            // Registra en el log cada mixin que se aplica
+            systemProperty 'mixin.debug.verbose', 'true'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+dependencies {
+    // Mod original y su libreria: solo se usan como dependencia, nunca van dentro del jar
+    // Lista cerrada: ningun otro jar de libs/ entra en la compilacion ni en el juego
+    implementation fileTree(dir: 'libs', includes: ['MutantMonsters-*.jar', 'puzzleslib-*.jar'])
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var props = [
+            minecraft_version_range: minecraft_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Minecraft no usa es_es para las demas variantes del espanol: se generan aqui a partir de es_es.json
+tasks.named('processResources') {
+    ['es_ar', 'es_cl', 'es_ec', 'es_mx', 'es_uy', 'es_ve'].each { code ->
+        from("src/main/resources/assets/${mod_id}/lang/es_es.json") {
+            into "assets/${mod_id}/lang"
+            rename { "${code}.json".toString() }
+        }
+    }
+}
+
+// Rutas de este PC: local.properties no se sube al repositorio
+var rutas = file('local.properties')
+if (rutas.exists()) {
+    var p = new Properties()
+    rutas.withInputStream { p.load(it) }
+    if (p.mods_dir) project.ext.mods_dir = p.mods_dir
+}
+
+if (project.hasProperty('mods_dir')) {
+    tasks.register('instalar', Copy) {
+        description = 'Compila y copia el mod a la carpeta mods de la instancia'
+        from tasks.named('jar')
+        into project.property('mods_dir')
+        rename { 'mutantrework.jar' }
+    }
+
+    // Copia los mods y shaders de la instancia a run/pack. Solo lee la instancia.
+    // Mutant Monsters y Puzzles Lib ya entran desde libs/, y este mod desde el codigo.
+    var copiarShaders = tasks.register('copiarShaders', Copy) {
+        from file(project.property('mods_dir')).parentFile.toPath().resolve('shaderpacks').toFile()
+        into 'run/pack/shaderpacks'
+    }
+    var copiarPack = tasks.register('copiarPack', Sync) {
+        description = 'Copia los mods de la instancia a run/pack para probar compatibilidad'
+        from(project.property('mods_dir')) {
+            include '*.jar'
+            exclude 'MutantMonsters-*.jar', 'puzzleslib-*.jar', 'mutantrework*.jar'
+        }
+        into 'run/pack/mods'
+        dependsOn copiarShaders
+    }
+    tasks.named('runPack') { dependsOn copiarPack }
+}

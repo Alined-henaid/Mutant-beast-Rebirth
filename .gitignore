@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+runs/
+.idea/
+*.iml
+.vscode/
+bin/
+/libs/*.jar
+/referencia/
+.claude/settings.local.json
+local.properties

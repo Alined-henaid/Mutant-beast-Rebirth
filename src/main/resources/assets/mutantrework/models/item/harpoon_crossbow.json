@@ -1,0 +1,38 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "mutantrework:item/harpoon_crossbow"
+  },
+  "display": {
+    "gui": {
+      "rotation": [35, 50, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, -10, 0],
+      "translation": [0, 2, -3],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 8, 0],
+      "translation": [-2, 3.2, -3],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "fixed": {
+      "rotation": [0, 90, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 13, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}
