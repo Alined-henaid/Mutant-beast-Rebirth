@@ -1,4 +1,4 @@
-# Mutant Rework: cómo empezar
+# Mutant Rebirth: cómo empezar
 
 1. Instala lo necesario:
    `sudo pacman -S --needed jdk21-openjdk git unzip`

@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 credits="Mutant Monsters por shcott21, Chumbanotz, Fuzs y tdstress"
-description='''Complemento que reworkea los jefes de Mutant Monsters sin modificar el mod original.'''
+description='''Complemento que rehace los jefes de Mutant Monsters y los vuelve mucho más difíciles, sin modificar el mod original. Código hecho enteramente con IA (vibecoding); jugabilidad probada por personas reales.'''
 
 [[mixins]]
 config="${mod_id}.mixins.json"

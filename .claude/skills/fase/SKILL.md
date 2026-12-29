@@ -1,6 +1,6 @@
 ---
 name: fase
-description: Ejecuta una fase del plan de Mutant Rework. Usar cuando el usuario escriba /fase N o pida avanzar con el plan.
+description: Ejecuta una fase del plan de Mutant Rebirth. Usar cuando el usuario escriba /fase N o pida avanzar con el plan.
 ---
 
 Fase pedida: $ARGUMENTS (si está vacío, la primera sin terminar en `docs/PLAN.md`).

@@ -1,4 +1,4 @@
-# Mutant Rework
+# Mutant Rebirth
 
 Mod complemento (NeoForge 1.21.1, Java 21) que mejora los jefes de **Mutant Monsters 21.1.1**. El mod original queda intacto: solo se cambia mediante mixins, eventos y datos desde este proyecto.
 

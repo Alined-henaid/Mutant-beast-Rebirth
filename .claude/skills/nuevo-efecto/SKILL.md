@@ -1,6 +1,6 @@
 ---
 name: nuevo-efecto
-description: Crea o mejora un efecto visual de Mutant Rework (onda, humo, estela, temblor, aviso, partículas). Usar cuando el usuario pida efectos, VFX o que un ataque se vea mejor.
+description: Crea o mejora un efecto visual de Mutant Rebirth (onda, humo, estela, temblor, aviso, partículas). Usar cuando el usuario pida efectos, VFX o que un ataque se vea mejor.
 ---
 
 Efecto: $ARGUMENTS

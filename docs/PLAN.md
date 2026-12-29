@@ -1,4 +1,4 @@
-# Plan de Mutant Rework
+# Plan de Mutant Rebirth
 
 Idea: que cada mutante tenga identidad, fases y ataques con aviso claro. Más difícil por ser variado, no por tener más vida. Los números son punto de partida; todo es configurable.
 

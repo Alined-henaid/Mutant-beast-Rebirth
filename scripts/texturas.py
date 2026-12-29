@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera las texturas de efectos de Mutant Rework desde cero (blanco + alfa; el color lo pone el juego).
+"""Genera las texturas de efectos de Mutant Rebirth desde cero (blanco + alfa; el color lo pone el juego).
 Requiere: python-numpy python-pillow. Uso: python scripts/texturas.py"""
 from pathlib import Path
 import numpy as np

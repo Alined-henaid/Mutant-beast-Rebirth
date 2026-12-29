@@ -6,7 +6,7 @@ Referencia visual: **Fancy VFX 1.2.7** (Fabric 1.20.1, licencia ARR: todos los d
 - **No** descompilar, abrir ni traducir sus clases, ni copiar sus texturas o sonidos. Tampoco poner su jar en `libs/`.
 - **Sí** lograr efectos del mismo tipo (humo, ondas, estelas, temblor) con código y recursos propios, a partir de este documento.
 - Nombres, estructura, tiempos y colores: los de aquí.
-- Todo va dentro de Mutant Rework, sin librerías añadidas y sin ser requisito aparte.
+- Todo va dentro de Mutant Rebirth, sin librerías añadidas y sin ser requisito aparte.
 - Analizado una vez a petición del usuario: solo estructura, opciones y API que usa. De ahí salen las ideas de capas por explosión, cinta con posiciones pasadas, temblor que decae y variante bajo el agua. No se copió código ni recursos.
 - Solo afecta a los mutantes y sus armas. No cambia explosiones, rayos ni flechas vanilla.
 
