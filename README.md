@@ -28,6 +28,22 @@ Las raids con un mutante al final llegarán con Hordes Unleashed 2.9.0; la 2.8.2
 - `config/mutantrework-mutantes.toml`: aparición, vida, daño, velocidad y espera entre ataques de cada mutante, en porcentaje.
 - `config/mutantrework-common.toml`: interruptores de cada ataque y arreglo.
 
+### Cuánto aparecen los mutantes
+En `config/mutantrework-mutantes.toml`, cada mutante tiene su sección (`[zombie]`, `[skeleton]`, `[creeper]`, `[enderman]` y `[spiderPig]`, los cerdos araña con jinete). Cambia ahí `spawnPercent`:
+
+```toml
+[zombie]
+	spawnPercent = 200
+```
+
+- `100` es lo normal, `50` la mitad, `200` el doble y `0` nunca. El máximo es `5000`.
+- Bajarlo se nota al momento; subirlo, al volver a abrir el mundo.
+- Solo afecta a la aparición natural, no a los huevos ni a los comandos.
+
+Mutant Monsters tiene además su propio ajuste en `config/mutantmonsters-common.toml` (`mutant_zombie_spawn_weight` y los de esqueleto, creeper y enderman; `0.05` por defecto). Los dos se multiplican: lo más sencillo es dejar ese como está y usar `spawnPercent`. Si allí pones `0`, ese mutante no aparece aunque subas el porcentaje.
+
+Los cerdos araña con jinete solo dependen de este mod: `spawnPercent` multiplica a `pigSpawnChance`, de `mutantrework-common.toml`, y aparecen desde que alguien entra al Nether.
+
 ## Compilar
 Hace falta Java 21. Los jar de Mutant Monsters 21.1.1 (`MutantMonsters-*.jar`) y Puzzles Lib (`puzzleslib-*.jar`) no se incluyen: descárgalos y ponlos en `libs/`. Después:
 
