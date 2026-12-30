@@ -2,13 +2,15 @@
 
 Complemento para [Mutant Monsters](https://modrinth.com/mod/mutant-monsters) (NeoForge 1.21.1) que rehace sus jefes: ataques nuevos con aviso, fases y efectos propios. El mod original no se modifica.
 
-> **⚠️ Los mutantes son MUCHO más difíciles que en el mod original.** Además se endurecen cuando alguien entra al Nether y otra vez al llegar al End. Si es demasiado, casi todo se ajusta en la configuración.
+> **Los mutantes son MUCHO más difíciles que en el mod original.** Además se endurecen cuando alguien entra al Nether y otra vez al llegar al End. Si es demasiado, casi todo se ajusta en la configuración.
 
-> **🤖 Este mod está hecho enteramente con vibecoding:** el código lo escribió una IA siguiendo indicaciones. **El control de calidad de la jugabilidad lo hicieron personas reales**, jugándolo.
+> **Cerdo araña ahora es mas entretenido conseguirlo.** Necesitas el arpón que suelta el esqueleto mutante (nether) para desmontar a un jinete con poca vida a la fuerza, luego necesitas chuletas de cerdo o ojos de araña para domesticar al cerdo araña antes de que desaparesca o sea espantado por el esqueleto mutante.
+
+> **Golems de nieve mutantes se vuelven mucho mas útiles** De por si sus ataques base fueron mejorados y ademas si le das un objeto o arma de otro mutante compatible adquieren algunas habilidades mas.
+
+> **Este mod está hecho enteramente con vibecoding:** el código lo escribió una IA siguiendo indicaciones.
 
 **[Descargar la última versión](https://github.com/Alined-henaid/Mutant-beast-Rebirth/releases/latest)**
-
-**Estado:** versión 0.2.3, jugable y bastante pulida. Se queda así hasta la próxima actualización.
 
 ## Requisitos
 - Minecraft 1.21.1 con NeoForge
@@ -21,8 +23,6 @@ Los tres mods van en el servidor y en los clientes.
 Hordas nocturnas configurables desde el juego. Es un mod aparte y opcional.
 
 **[Descargar Hordes Unleashed 2.8.2](https://github.com/kemonogoat/HordesUnleashed/releases/tag/v2.8.2)** · [Código](https://github.com/kemonogoat/HordesUnleashed)
-
-Las raids con un mutante al final llegarán con Hordes Unleashed 2.9.0; la 2.8.2 todavía no las trae.
 
 ## Configuración
 - `config/mutantrework-mutantes.toml`: aparición, vida, daño, velocidad y espera entre ataques de cada mutante, en porcentaje.
@@ -50,6 +50,8 @@ Hace falta Java 21. Los jar de Mutant Monsters 21.1.1 (`MutantMonsters-*.jar`) y
 ```
 ./gradlew build
 ```
+
+
 
 El resultado queda en `build/libs/`. Para preparar el entorno de desarrollo, ver [LEEME.md](LEEME.md).
 
