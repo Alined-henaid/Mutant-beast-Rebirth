@@ -1,6 +1,5 @@
 package com.mutantrework.entity;
 
-import com.mutantrework.ReworkConfig;
 import com.mutantrework.skeleton.SkeletonBrain;
 import com.mutantrework.skeleton.SkeletonCombat;
 import com.mutantrework.vfx.Trailed;

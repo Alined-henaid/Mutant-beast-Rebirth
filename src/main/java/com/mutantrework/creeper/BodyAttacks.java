@@ -97,11 +97,14 @@ final class BodyAttacks {
     static class Leap extends CreeperAttack {
         private static final double RADIUS = 5.0;
         private static final double MAX_RANGE = 28.0;
+        /** Parte del vuelo que un salto empinado gasta en subir. */
+        static final double CLIMB = 0.3;
 
         private Vec3 from = Vec3.ZERO;
         private Vec3 way = Vec3.ZERO;
         private int flight;
         private double height;
+        private boolean steep;
         private boolean hidden;
 
         Leap(MutantCreeper mob, CreeperBrain brain) {
@@ -120,6 +123,11 @@ final class BodyAttacks {
 
         boolean explodes() {
             return true;
+        }
+
+        /** Sube casi en vertical y avanza ya arriba, para librar las paredes de un agujero. */
+        boolean steep() {
+            return false;
         }
 
         @Override
@@ -155,6 +163,8 @@ final class BodyAttacks {
             if (distance > MAX_RANGE) this.way = new Vec3(this.way.x * MAX_RANGE / distance, this.way.y, this.way.z * MAX_RANGE / distance);
             this.flight = (int) (18.0 + Math.min(distance, MAX_RANGE) * 0.5);
             this.height = 6.0 + Math.max(0.0, this.way.y);
+            this.steep = this.steep();
+            if (this.steep) this.flight += (int) Math.max(0.0, this.way.y);
             if (this.explodes()) Vfx.send(level, VfxType.MARK, this.from.add(this.way), Vec3.ZERO, (float) RADIUS, Vfx.REDSTONE, this.flight + 1, this.mob);
             Vfx.send(level, VfxType.SMOKE_BURST, this.from, 3.0F, Vfx.DUST, 1);
             this.sound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 2.0F, 0.5F);
@@ -190,11 +200,16 @@ final class BodyAttacks {
                 this.land(level);
             } else if (step < this.flight) {
                 double next = this.rise((step + 1.0) / this.flight) - this.rise((double) step / this.flight);
-                this.mob.setDeltaMovement(this.way.x / this.flight, next, this.way.z / this.flight);
+                double ahead = this.advance((step + 1.0) / this.flight) - this.advance((double) step / this.flight);
+                this.mob.setDeltaMovement(this.way.x * ahead, next, this.way.z * ahead);
                 this.mob.hasImpulse = true;
             } else {
                 this.mob.setDeltaMovement(0.0, -1.4, 0.0);
             }
+        }
+
+        private double advance(double t) {
+            return this.steep ? Math.max(0.0, (t - CLIMB) / (1.0 - CLIMB)) : t;
         }
 
         private double rise(double t) {

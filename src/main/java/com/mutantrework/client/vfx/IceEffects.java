@@ -2,7 +2,6 @@ package com.mutantrework.client.vfx;
 
 import com.mutantrework.zombie.ZombieCombat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;

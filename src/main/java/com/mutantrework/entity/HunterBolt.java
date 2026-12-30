@@ -5,7 +5,6 @@ import fuzs.mutantmonsters.world.entity.mutant.MutantZombie;
 import com.mutantrework.zombie.ZombieCombat;
 import com.mutantrework.coop.Boon;
 import com.mutantrework.stage.Stage;
-import com.mutantrework.ReworkConfig;
 import com.mutantrework.skeleton.SkeletonBrain;
 import com.mutantrework.skeleton.SkeletonCombat;
 import com.mutantrework.vfx.Trailed;

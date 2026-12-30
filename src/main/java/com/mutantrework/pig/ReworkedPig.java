@@ -58,11 +58,20 @@ public interface ReworkedPig {
     @Nullable
     PigHunter mutantrework$hunter();
 
-    /** Mirada de quien lo monta al cambiar de superficie, o nulo. */
+    /** Rumbo que mantiene quien lo conduce tras cambiar de superficie, o nulo. */
     @Nullable
     Vec3 mutantrework$held();
 
-    void mutantrework$setHeld(@Nullable Vec3 look);
+    void mutantrework$setHeld(@Nullable Vec3 way, int keys);
+
+    /** Hacia donde es arriba en la pantalla de quien lo conduce. Solo en su cliente; nulo si su camara no gira con el cerdo. */
+    @Nullable
+    Vec3 mutantrework$viewUp();
+
+    void mutantrework$setViewUp(@Nullable Vec3 up);
+
+    /** Teclas con las que tomo ese rumbo. */
+    int mutantrework$heldKeys();
 
     /** La pelea a la que pertenece, o nulo. */
     @Nullable

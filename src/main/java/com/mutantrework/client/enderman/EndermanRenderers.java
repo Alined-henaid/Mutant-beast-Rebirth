@@ -51,7 +51,6 @@ import java.util.UUID;
 /** Renderers de lo que invoca el Enderman mutante. */
 public final class EndermanRenderers {
     private static final int DARK = 0x0A0010;
-    private static final int SHADE = 0x24103A;
     private static final int METAL = 0x3A1C58;
     private static final Vec3 UP = new Vec3(0.0, 1.0, 0.0);
     private static final RenderType PIXELS = RenderType.entityTranslucentEmissive(MutantRework.id("textures/entity/enderman_pixels.png"));

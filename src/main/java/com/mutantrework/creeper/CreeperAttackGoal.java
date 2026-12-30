@@ -28,7 +28,7 @@ public class CreeperAttackGoal extends Goal {
                 new GadgetAttacks.Drills(mob, brain), new GadgetAttacks.Drones(mob, brain), new GadgetAttacks.Torches(mob, brain),
                 new Guns(mob, brain), new CoopGadgets.Gifts(mob, brain), new CoopGadgets.FriendTorches(mob, brain),
                 new CoopGadgets.Crossbows(mob, brain), new CoopGadgets.HeadThrow(mob, brain),
-                new BodyAttacks.Cover(mob, brain));
+                new BodyAttacks.Cover(mob, brain), new Hop(mob, brain));
         this.attack = this.attacks.getFirst();
     }
 

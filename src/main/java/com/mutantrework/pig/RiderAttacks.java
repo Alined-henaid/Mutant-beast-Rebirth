@@ -7,7 +7,6 @@ import com.mutantrework.entity.RiderBolt;
 import com.mutantrework.skeleton.SkeletonCombat;
 import com.mutantrework.vfx.Vfx;
 import com.mutantrework.vfx.VfxType;
-import com.mutantrework.zombie.ZombieCombat;
 import fuzs.mutantmonsters.world.entity.mutant.SpiderPig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

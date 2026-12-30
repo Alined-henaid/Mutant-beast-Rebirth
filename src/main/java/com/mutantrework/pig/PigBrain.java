@@ -1,7 +1,6 @@
 package com.mutantrework.pig;
 
 import com.mutantrework.coop.Hunt;
-import com.mutantrework.ReworkConfig;
 import com.mutantrework.entity.CallBeacon;
 import com.mutantrework.entity.HookShot;
 import com.mutantrework.entity.PigHunter;

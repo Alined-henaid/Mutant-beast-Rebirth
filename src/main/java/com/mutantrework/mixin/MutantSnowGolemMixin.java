@@ -1,6 +1,5 @@
 package com.mutantrework.mixin;
 
-import com.mutantrework.ReworkConfig;
 import com.mutantrework.golem.GolemAction;
 import com.mutantrework.golem.GolemBrain;
 import com.mutantrework.golem.GolemCare;

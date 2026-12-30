@@ -45,6 +45,8 @@ public final class CreeperBrain {
     /** Ticks que lleva el jugador fuera de la vista. */
     private int hiddenTicks;
     private boolean reachable = true;
+    /** Metido en un agujero, casi siempre suyo. */
+    private boolean sunk;
     private static final int HEAD_REBUILD = 100;
     @Nullable
     private CreeperHead head;
@@ -82,6 +84,7 @@ public final class CreeperBrain {
         this.hunt.update();
         LivingEntity target = this.mob.getTarget();
         this.armor();
+        this.sunk = target != null && this.mob.onGround() && Hop.isSunk(this.mob.level(), this.mob.position());
         boolean hidden = target != null && !this.mob.hasLineOfSight(target);
         this.hiddenTicks = hidden ? this.hiddenTicks + 10 : 0;
         if (!hidden) this.reachable = true;
@@ -94,6 +97,10 @@ public final class CreeperBrain {
     /** Escondido donde no puede llegar, o mucho rato a secas. */
     boolean isHiding() {
         return this.hiddenTicks >= HIDDEN_TICKS && !this.reachable || this.hiddenTicks >= HIDDEN_TICKS * 3;
+    }
+
+    boolean isSunk() {
+        return this.sunk;
     }
 
     public int phase() {

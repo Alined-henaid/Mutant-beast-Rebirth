@@ -3,7 +3,6 @@ package com.mutantrework.client.vfx;
 import com.mutantrework.client.creeper.OrbitShields;
 import org.jetbrains.annotations.Nullable;
 import com.mutantrework.client.zombie.ZombieGearModel;
-import com.mutantrework.stage.Stage;
 import com.mutantrework.vfx.Vfx;
 import com.mutantrework.zombie.Gear;
 import net.minecraft.resources.ResourceLocation;

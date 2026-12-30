@@ -13,16 +13,20 @@ public final class WorldStage extends SavedData {
     private static final Factory<WorldStage> FACTORY = new Factory<>(WorldStage::new, WorldStage::load, null);
 
     private Stage stage = Stage.START;
+    /** Ultima etapa anunciada: cada mensaje sale una sola vez por mundo, aunque el comando baje la etapa. */
+    private Stage announced = Stage.START;
 
     private static WorldStage load(CompoundTag tag, HolderLookup.Provider registries) {
         WorldStage data = new WorldStage();
         data.stage = Stage.byId(tag.getInt("Stage"));
+        data.announced = tag.contains("Announced") ? Stage.byId(tag.getInt("Announced")) : data.stage;
         return data;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("Stage", this.stage.ordinal());
+        tag.putInt("Announced", this.announced.ordinal());
         return tag;
     }
 
@@ -41,10 +45,14 @@ public final class WorldStage extends SavedData {
         data.setDirty();
     }
 
-    /** Solo sube. Avisa a todos. */
+    /** Solo sube. La primera vez avisa a todos. */
     static void reach(MinecraftServer server, Stage stage) {
-        if (!ReworkConfig.STAGES.get() || data(server).stage.compareTo(stage) >= 0) return;
-        set(server, stage);
+        if (!ReworkConfig.STAGES.get()) return;
+        WorldStage data = data(server);
+        if (data.stage.compareTo(stage) < 0) set(server, stage);
+        if (data.announced.compareTo(stage) >= 0) return;
+        data.announced = stage;
+        data.setDirty();
         server.getPlayerList().broadcastSystemMessage(
                 Component.translatable("mutantrework.stage." + stage.name().toLowerCase(java.util.Locale.ROOT)).withStyle(net.minecraft.ChatFormatting.DARK_RED), false);
     }

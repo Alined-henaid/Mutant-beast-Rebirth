@@ -74,6 +74,11 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
     @Nullable
     private Vec3 mutantrework$held;
     @Unique
+    private int mutantrework$heldKeys;
+    @Unique
+    @Nullable
+    private Vec3 mutantrework$viewUp;
+    @Unique
     @Nullable
     private UUID mutantrework$pack;
     @Unique
@@ -163,8 +168,10 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
         if (PigCrawler.isDriven(self) && this.getControllingPassenger() instanceof Player rider) {
             // El salto cargado lo suelta de la pared
             if (onWall && this.chargePower > 0.0F) {
+                Direction wall = this.mutantrework$surface();
                 PigCrawler.drop(self);
-                this.setDeltaMovement(rider.getLookAngle().scale(1.2 * this.chargePower));
+                Vec3 away = ReworkConfig.PIG_JUMP.get() > 0.0 ? PigCrawler.up(wall).scale(0.6) : Vec3.ZERO;
+                this.setDeltaMovement((this.mutantrework$viewUp != null ? rider.getLookAngle() : PigCrawler.leap(rider, wall)).scale(1.2).add(away).scale(this.chargePower));
                 this.chargePower = 0.0F;
                 return;
             }
@@ -173,6 +180,32 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
             wish = this.mutantrework$wish;
         }
         if (PigCrawler.crawl(self, wish)) ci.cancel();
+    }
+
+    /** Recien llegado de una pared, sigue el rumbo que traia. */
+    @ModifyExpressionValue(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getYRot()F"))
+    private float mutantrework$landingYaw(float original) {
+        return this.getControllingPassenger() instanceof Player rider ? PigCrawler.groundYaw((SpiderPig) (Object) this, rider, original) : original;
+    }
+
+    // El original no sobrescribe maxUpStep: se anade entero. Algo mas de un bloque, por si sale de tierra arada o de un camino
+    @Override
+    public float maxUpStep() {
+        return this.mutantrework$canClimb() && PigCrawler.isDriven((SpiderPig) (Object) this) ? Math.max(super.maxUpStep(), PigCrawler.STEP) : super.maxUpStep();
+    }
+
+    /** El original sube siempre lo mismo, menos de un bloque. */
+    @ModifyExpressionValue(method = "travel", at = @At(value = "CONSTANT", args = "doubleValue=0.3"))
+    private double mutantrework$jumpHigher(double original) {
+        double height = ReworkConfig.PIG_JUMP.get() * this.chargePower;
+        return height <= 0.0 ? original : Math.max(original, PigCrawler.jumpSpeed((SpiderPig) (Object) this, height));
+    }
+
+    // El original no sobrescribe causeFallDamage: se anade entero. Su propio salto no le hace dano, ni a quien lleva
+    @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        float free = this.isTame() && this.isVehicle() ? ReworkConfig.PIG_JUMP.get().floatValue() : 0.0F;
+        return super.causeFallDamage(Math.max(0.0F, fallDistance - free), multiplier, source);
     }
 
     // El original no sobrescribe isNoGravity: se anade entero
@@ -333,8 +366,25 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
     }
 
     @Override
-    public void mutantrework$setHeld(@Nullable Vec3 look) {
-        this.mutantrework$held = look;
+    public void mutantrework$setHeld(@Nullable Vec3 way, int keys) {
+        this.mutantrework$held = way;
+        this.mutantrework$heldKeys = keys;
+    }
+
+    @Override
+    public int mutantrework$heldKeys() {
+        return this.mutantrework$heldKeys;
+    }
+
+    @Override
+    @Nullable
+    public Vec3 mutantrework$viewUp() {
+        return this.mutantrework$viewUp;
+    }
+
+    @Override
+    public void mutantrework$setViewUp(@Nullable Vec3 up) {
+        this.mutantrework$viewUp = up;
     }
 
     @Override

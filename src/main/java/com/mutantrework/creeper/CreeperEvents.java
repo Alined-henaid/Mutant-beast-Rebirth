@@ -4,7 +4,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerLevel;
 import com.mutantrework.MutantRework;
-import com.mutantrework.ReworkConfig;
 import fuzs.mutantmonsters.world.entity.mutant.MutantCreeper;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

@@ -227,6 +227,8 @@ public final class ReworkConfig {
             "Cabezazo. Convertido en robot usa el piston con la espada y hace un 60 % mas.");
     public static final Attack CREEPER_LEAP = attack("creeperLeap", 16.0, 260,
             "Salto con explosion que rompe bloques.");
+    public static final Attack CREEPER_HOP = attack("creeperHop", 0.0, 140,
+            "Salto sin explosion a otro sitio alrededor del jugador. Metido en un agujero no espera la recarga. El dano no se usa.");
     public static final Attack SPHERE = attack("sphere", 2.0, 0,
             "Esfera de energia que deja el salto en modo robot: atrae y dana cada medio segundo durante 6 segundos.");
     public static final Attack ROLLING_TNT = attack("rollingTnt", 18.0, 280,
@@ -326,6 +328,9 @@ public final class ReworkConfig {
     public static final ModConfigSpec.BooleanValue PIG_CLIMB = BUILDER
             .comment("Los cerdos cazadores y los domados andan por paredes y techos.")
             .define("pigClimb", true);
+    public static final ModConfigSpec.DoubleValue PIG_JUMP = BUILDER
+            .comment("Bloques que sube el salto cargado al maximo del cerdo que montas. 0: el salto original.")
+            .defineInRange("pigJump", 4.0, 0.0, 16.0);
     public static final ModConfigSpec.IntValue PIG_BEACON_TICKS = BUILDER
             .comment("Ticks que tarda la baliza en lanzar la bengala.")
             .defineInRange("pigBeaconTicks", 200, 20, 12000);

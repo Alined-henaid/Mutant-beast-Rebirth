@@ -65,7 +65,7 @@ public class AxeRenderer extends EntityRenderer<ThrownAxe> {
         // Los modelos de entidad tienen la y hacia abajo y el frente en -z
         pose.scale(-SCALE, -SCALE, SCALE);
         // El origen del hacha es el puno: la centra en el punto de equilibrio, cerca de la cabeza
-        pose.translate(0.0F, -14.0F / 16.0F, 18.0F / 16.0F);
+        pose.translate(0.0F, 0.0F, 18.0F / 16.0F);
         this.model.renderAxe(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
         pose.popPose();
     }

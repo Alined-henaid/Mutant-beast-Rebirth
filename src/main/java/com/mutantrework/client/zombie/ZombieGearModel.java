@@ -118,7 +118,8 @@ public final class ZombieGearModel {
 
     /** Solo el hacha, con el origen en el puno, el mango hacia -z y el filo hacia +y. */
     public void renderAxe(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
-        this.rig.axe().render(pose, buffer, light, overlay, color);
+        // Sin el hueso que la contiene: ese la lleva del codo al puno del zombie
+        this.rig.axe().getChild("roll").render(pose, buffer, light, overlay, color);
     }
 
     // --- Geometria ---

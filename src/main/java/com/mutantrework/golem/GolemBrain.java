@@ -200,11 +200,6 @@ public final class GolemBrain {
 
     // --- Ordenes ---
 
-    @Nullable
-    public BlockPos anchor() {
-        return this.anchor;
-    }
-
     void order(GolemOrder order) {
         this.state.mutantrework$setBits(12, 2, order.ordinal());
         this.anchor = order == GolemOrder.FOLLOW ? null : this.mob.blockPosition();

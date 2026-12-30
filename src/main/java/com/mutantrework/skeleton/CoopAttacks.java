@@ -4,7 +4,6 @@ import com.mutantrework.entity.Harpoon;
 import com.mutantrework.entity.Courier;
 import com.mutantrework.ReworkConfig;
 import com.mutantrework.entity.Anchor;
-import com.mutantrework.entity.ThrownAxe;
 import com.mutantrework.stage.Stage;
 import com.mutantrework.vfx.Vfx;
 import com.mutantrework.vfx.VfxType;

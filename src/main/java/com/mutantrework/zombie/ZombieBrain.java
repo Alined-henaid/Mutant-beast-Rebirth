@@ -179,11 +179,6 @@ public final class ZombieBrain {
                 && (!this.mob.hasLineOfSight(target) || !this.reachable);
     }
 
-    @Nullable
-    Player prey() {
-        return this.prey;
-    }
-
     int hordeRoom() {
         return Math.max(0, ReworkConfig.ZOMBIE_HORDE_MAX.get() - this.horde);
     }

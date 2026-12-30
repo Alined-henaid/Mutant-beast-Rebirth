@@ -16,7 +16,6 @@ import net.minecraft.world.phys.Vec3;
 
 /** Efectos del esqueleto cazador. */
 final class HunterEffects {
-    private static final int SHADOW = 0x23282C;
 
     private HunterEffects() {
     }

@@ -85,7 +85,7 @@ Diseño del mismo txt (sección 3 y mecánicas 4.1 a 4.3 del esqueleto). Código
 
 ## Fase 5.7: etapas del mundo y cooperación
 Diseño pedido por el usuario. Código en `stage/`, `coop/` y los paquetes de cada mutante. Cambia lo dicho arriba: la vida es el doble (zombie 400, esqueleto 360, creeper 400, enderman 500).
-- [x] Tres etapas: inicio, primer viaje al Nether y primera entrada al End. Suben para todo el mundo; cada mutante conserva la suya. Se apagan con `stages`
+- [x] Tres etapas: inicio, primer viaje al Nether y primera entrada al End. Suben para todo el mundo; cada mutante conserva la suya. Se apagan con `stages`. Cada subida muestra un mensaje a todos, una sola vez por mundo y en inglés también con el juego en español (textos del usuario)
 - [x] 12 huevos (mutante y etapa) y el del cerdo araña domado
 - [x] Tregua (`truce`, en `coop/Truce`): los ataques de un mutante, de lo que lanza y de lo que invoca no dañan, empujan ni dan efectos a otros mutantes, en ninguna etapa. Única excepción: la explosión con la que muere el creeper. Tampoco dañan ni persiguen a otros mobs (`spareMobs`), salvo que otro mod les ponga ese mob como objetivo; la explosión final del creeper sí los daña, pero no los atrae. Todo ataque nuevo debe filtrar con `canHarm` o `Truce.spares`
 - [x] Etapa 1: aspecto sencillo, ataques originales y unos pocos nuevos; sin cazadores
@@ -140,6 +140,10 @@ Diseño pedido por el usuario. Código en `stage/`, `coop/` y los paquetes de ca
 - [x] Golem de nieve: inventario con la mano vacía (`golemInventory`), hueco de arma, hueco de Chemical X (máximo 1: si cae la gasta y se levanta solo) y botones de seguir / dejar de seguir y quedarse quieto
 - [x] Huevo mecanizado: placas, cables y luces de redstone sobre la armadura del golem
 - [x] Cada jinete de la etapa End tiene un 10 % de soltar la armadura del cerdo araña (`pigArmorDrop`). Su dueño se la pone con clic derecho y la quita con tijeras: 12 de armadura, 3 de dureza y 30 % de resistencia al empuje. Al morir el cerdo, cae
+- [x] Creeper: salta a otros sitios alrededor del jugador sin explotar, en todas las etapas, y así sale de sus agujeros (`creeperHop`, `Hop`)
+- [x] Cerdo araña montado: la cámara va sobre el lomo y derecha (solo se inclinan el cerdo y el jugador; `vfxPigCamera` hace que gire con ellos) y el salto sube según la carga, hasta 4 bloques (`pigJump`)
+- [x] Cerdo araña montado: sube y baja solo los escalones de 1 bloque en suelo, pared y techo; WASD y ratón responden igual en cualquier superficie
+- [x] Hacha: agarrada por el mango en el golem, el esqueleto y las manos del jugador
 
 ## Fase 6: recompensas
 - [ ] Hulk Hammer: golpe cargado con onda según el tiempo de carga

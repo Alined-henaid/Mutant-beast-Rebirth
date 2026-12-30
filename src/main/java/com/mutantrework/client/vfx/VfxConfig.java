@@ -26,6 +26,9 @@ public final class VfxConfig {
     public static final ModConfigSpec.IntValue SHAKE = BUILDER
             .comment("Fuerza del temblor de camara en porcentaje. 0 lo apaga.")
             .defineInRange("vfxShake", 60, 0, 100);
+    public static final ModConfigSpec.BooleanValue PIG_CAMERA = BUILDER
+            .comment("Al montar un cerdo arana, la camara y el raton giran con el por paredes y techos. Apagado: la camara queda siempre derecha.")
+            .define("vfxPigCamera", false);
     public static final ModConfigSpec.BooleanValue FLASHES = BUILDER
             .comment("Destellos y parpadeos. Desactivar en caso de fotosensibilidad.")
             .define("vfxFlashes", true);
@@ -39,9 +42,6 @@ public final class VfxConfig {
     public static final ModConfigSpec.BooleanValue INVERT_CAMERA = BUILDER
             .comment("El rugido del Enderman mutante invierte tambien la camara. Desactivar en caso de mareo.")
             .define("vfxInvertCamera", true);
-    public static final ModConfigSpec.BooleanValue PIG_CAMERA = BUILDER
-            .comment("La camara se inclina al montar un cerdo arana por paredes y techos. Desactivar en caso de mareo.")
-            .define("vfxPigCamera", true);
 
     static {
         BUILDER.pop();

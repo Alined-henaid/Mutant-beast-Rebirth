@@ -27,8 +27,6 @@ public final class Vfx {
     public static final int DUST = 0xC9B79A;
     public static final int REDSTONE = 0xFF2A1A;
     public static final int SLIME = 0x9BD42A;
-    /** Ambar: solo para curar. */
-    public static final int REPAIR = 0xFFC04D;
 
     /** Desde este indice, las piezas sueltas de PART son armadura del zombie: pieza mas etapa por numero de piezas. */
     public static final int GEAR_PART = 16;

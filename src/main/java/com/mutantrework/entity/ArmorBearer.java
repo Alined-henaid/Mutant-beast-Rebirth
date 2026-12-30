@@ -64,11 +64,6 @@ public class ArmorBearer extends Zombie {
         return Stage.byId(this.entityData.get(PIECE) >> 4);
     }
 
-    @Nullable
-    public MutantZombie master() {
-        return this.master;
-    }
-
     @Override
     protected void registerGoals() {
     }
