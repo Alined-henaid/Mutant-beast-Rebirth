@@ -10,6 +10,7 @@
   "mutantrework.configuration.cooldownPercent": "Time between attacks (%)",
   "mutantrework.configuration.fixes": "Fixes",
   "mutantrework.configuration.endermanHeldBlocks": "Save Mutant Enderman held blocks",
+  "mutantrework.configuration.ownSpawns": "Ignore spawn weights from the original config",
   "mutantrework.configuration.vfx": "Visual effects",
   "mutantrework.configuration.vfxQuality": "Particle amount",
   "mutantrework.configuration.vfxShake": "Camera shake (%)",

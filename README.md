@@ -8,7 +8,7 @@ Complemento para [Mutant Monsters](https://modrinth.com/mod/mutant-monsters) (Ne
 
 **[Descargar la última versión](https://github.com/Alined-henaid/Mutant-beast-Rebirth/releases/latest)**
 
-**Estado:** versión 0.2.2, jugable y bastante pulida. Se queda así hasta la próxima actualización.
+**Estado:** versión 0.2.3, jugable y bastante pulida. Se queda así hasta la próxima actualización.
 
 ## Requisitos
 - Minecraft 1.21.1 con NeoForge
@@ -40,7 +40,7 @@ En `config/mutantrework-mutantes.toml`, cada mutante tiene su sección (`[zombie
 - Bajarlo se nota al momento; subirlo, al volver a abrir el mundo.
 - Solo afecta a la aparición natural, no a los huevos ni a los comandos.
 
-Mutant Monsters tiene además su propio ajuste en `config/mutantmonsters-common.toml` (`mutant_zombie_spawn_weight` y los de esqueleto, creeper y enderman; `0.05` por defecto). Los dos se multiplican: lo más sencillo es dejar ese como está y usar `spawnPercent`. Si allí pones `0`, ese mutante no aparece aunque subas el porcentaje.
+Con este mod instalado, los pesos de aparición de Mutant Monsters (`mutant_*_spawn_weight` en `config/mutantmonsters-common.toml`) no se aplican: solo cuenta `spawnPercent`. Para que vuelvan a contar, pon `ownSpawns = false` en `config/mutantrework-common.toml`; entonces los dos ajustes se multiplican.
 
 Los cerdos araña con jinete solo dependen de este mod: `spawnPercent` multiplica a `pigSpawnChance`, de `mutantrework-common.toml`, y aparecen desde que alguien entra al Nether.
 

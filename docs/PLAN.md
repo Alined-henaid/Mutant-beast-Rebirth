@@ -12,6 +12,8 @@ Idea: que cada mutante tenga identidad, fases y ataques con aviso claro. Más di
 
 ## Fase 1: ajustes generales
 - [x] Aparición, vida, daño, velocidad y espera entre ataques por mutante, en porcentaje: `config/mutantrework-mutantes.toml` (`MutantsConfig`, `MutantTuning`)
+- [x] Los pesos de aparición de `mutantmonsters-common.toml` no se aplican (`ownSpawns`)
+- [ ] Probar en juego que, con el peso original a 0, los mutantes siguen apareciendo
 - [ ] Interruptor para que la armadura cuente contra las ondas sísmicas (con 50 % de penetración)
 - [ ] El grito del Enderman afecta a jugadores y no toca el clima (bugs 4 y 5)
 - [ ] Daño de flechas configurable (bug 6)

@@ -1,5 +1,8 @@
 # Cambios
 
+## 0.2.3
+- **Aparición:** los pesos de `mutantmonsters-common.toml` ya no se aplican. Solo cuenta `spawnPercent`, en `mutantrework-mutantes.toml` (`ownSpawns`).
+
 ## 0.2.2
 - **Baliza de los cazadores:** está en la pestaña del mod y se puede colocar. Al encender sus diez luces lanza la bengala y llega el esqueleto mutante, también si estás en creativo (ahí no te ataca).
 

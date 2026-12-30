@@ -13,6 +13,10 @@ public final class ReworkConfig {
     public static final ModConfigSpec.BooleanValue ENDERMAN_HELD_BLOCKS = BUILDER
             .comment("El Enderman mutante conserva los bloques que carga al guardar y recargar el mundo.")
             .define("endermanHeldBlocks", true);
+    public static final ModConfigSpec.BooleanValue OWN_SPAWNS = BUILDER
+            .comment("La aparicion de los mutantes depende solo de mutantrework-mutantes.toml: no cuentan los pesos de mutantmonsters-common.toml.",
+                    "Apagado, los dos ajustes se multiplican. Se aplica al volver a abrir el mundo.")
+            .define("ownSpawns", true);
 
     static {
         BUILDER.pop();

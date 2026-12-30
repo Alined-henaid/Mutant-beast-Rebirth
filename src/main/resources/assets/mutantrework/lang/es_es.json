@@ -10,6 +10,7 @@
   "mutantrework.configuration.cooldownPercent": "Espera entre ataques (%)",
   "mutantrework.configuration.fixes": "Correcciones",
   "mutantrework.configuration.endermanHeldBlocks": "Guardar bloques del Enderman mutante",
+  "mutantrework.configuration.ownSpawns": "Ignorar la aparición de la configuración original",
   "mutantrework.configuration.vfx": "Efectos visuales",
   "mutantrework.configuration.vfxQuality": "Cantidad de partículas",
   "mutantrework.configuration.vfxShake": "Temblor de cámara (%)",
