@@ -8,7 +8,7 @@ Complemento para [Mutant Monsters](https://modrinth.com/mod/mutant-monsters) (Ne
 
 **[Descargar la última versión](https://github.com/Alined-henaid/Mutant-beast-Rebirth/releases/latest)**
 
-**Estado:** versión 0.2.0, jugable y bastante pulida. Se queda así hasta la próxima actualización.
+**Estado:** versión 0.2.1, jugable y bastante pulida. Se queda así hasta la próxima actualización.
 
 ## Requisitos
 - Minecraft 1.21.1 con NeoForge
