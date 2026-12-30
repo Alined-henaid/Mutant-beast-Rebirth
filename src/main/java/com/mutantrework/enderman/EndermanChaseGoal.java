@@ -19,7 +19,7 @@ public class EndermanChaseGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return EndermanCombat.canHarm(this.mob.getTarget());
+        return EndermanCombat.canHarm(this.mob, this.mob.getTarget());
     }
 
     @Override

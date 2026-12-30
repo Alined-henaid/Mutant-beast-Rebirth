@@ -124,7 +124,7 @@ public class PigTrap extends Entity {
         Vec3 from = this.position().add(side).add(0.0, THREAD_HEIGHT, 0.0);
         Vec3 to = this.position().subtract(side).add(0.0, THREAD_HEIGHT, 0.0);
         AABB zone = this.isLog() ? new AABB(from, to).inflate(0.3) : this.getBoundingBox().inflate(0.1, 0.2, 0.1);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, zone, PigCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, zone, other -> PigCombat.canHarm(this.owner, other))) {
             AABB box = living.getBoundingBox();
             if (this.isLog() && !box.contains(from) && box.clip(from, to).isEmpty()) continue;
             this.spring(level, living);
@@ -155,7 +155,7 @@ public class PigTrap extends Entity {
         Vec3 at = this.position().add(logAt(way, angle(this.sprung)));
         Vec3 side = new Vec3(Math.abs(way.z) * 1.3 + 0.6, 0.7, Math.abs(way.x) * 1.3 + 0.6);
         if (this.sprung == CREAK + SWING / 2) this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.8F, 0.5F);
-        for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(at.subtract(side), at.add(side)).inflate(0.3), PigCombat::canHarm)) {
+        for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(at.subtract(side), at.add(side)).inflate(0.3), other -> PigCombat.canHarm(this.owner, other))) {
             if (!this.hurt.add(living)) continue;
             PigCombat.hit(this.owner, this, living, ReworkConfig.PIG_LOG.damage(1.0), way.scale(1.5).add(0.0, 0.45, 0.0));
             this.playSound(SoundEvents.WOOD_BREAK, 2.0F, 0.6F);

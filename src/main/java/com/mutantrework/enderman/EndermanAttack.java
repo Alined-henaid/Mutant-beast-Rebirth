@@ -90,7 +90,7 @@ abstract class EndermanAttack {
     }
 
     protected final boolean gone() {
-        return !EndermanCombat.canHarm(this.target) || this.target.level() != this.mob.level();
+        return !EndermanCombat.canHarm(this.mob, this.target) || this.target.level() != this.mob.level();
     }
 
     protected final void sound(SoundEvent sound, float volume, float pitch) {

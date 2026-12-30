@@ -13,6 +13,6 @@ import java.util.List;
 abstract class MutantMeleeAreaMixin {
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
     private List<LivingEntity> mutantrework$spareMutants(List<LivingEntity> found) {
-        return Truce.filter(found);
+        return Truce.filter(((AnimationGoalAccessor) this).mutantrework$mob(), found);
     }
 }

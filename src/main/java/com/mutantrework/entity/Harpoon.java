@@ -147,7 +147,7 @@ public class Harpoon extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && SkeletonCombat.canHarm(target);
+        return target != this.getOwner() && SkeletonCombat.canHarm(this.getOwner(), target);
     }
 
     private void catchShield(ServerLevel level, MutantSkeleton mob, LivingEntity living) {

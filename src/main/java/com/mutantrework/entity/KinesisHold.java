@@ -109,7 +109,7 @@ public class KinesisHold extends EndermanGadget implements Struggle {
     @Override
     protected void serverTick(ServerLevel level, MutantEnderman mob) {
         LivingEntity held = this.held;
-        if (held == null || held.isRemoved() || held.level() != level || !EndermanCombat.canHarm(held)
+        if (held == null || held.isRemoved() || held.level() != level || !EndermanCombat.canHarm(mob, held)
                 || this.tickCount > this.entityData.get(DURATION) || held.distanceToSqr(this.pin) > 16.0) {
             this.discard();
             return;

@@ -89,7 +89,7 @@ final class StalkAttack extends SkeletonAttack {
             this.track(tick, 40, 0.0);
             return;
         }
-        if (this.brain.discovered || !SkeletonCombat.canHarm(this.target) || this.target.level() != level) {
+        if (this.brain.discovered || !SkeletonCombat.canHarm(this.mob, this.target) || this.target.level() != level) {
             this.letGo(level);
             return;
         }

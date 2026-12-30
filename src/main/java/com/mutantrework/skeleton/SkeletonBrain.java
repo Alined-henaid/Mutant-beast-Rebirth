@@ -175,7 +175,7 @@ public final class SkeletonBrain {
     }
 
     private boolean isValid(LivingEntity entity) {
-        return SkeletonCombat.canHarm(entity) && entity.level() == this.mob.level()
+        return SkeletonCombat.canHarm(this.mob, entity) && entity.level() == this.mob.level()
                 && this.mob.distanceToSqr(entity) < CHASE_RANGE * CHASE_RANGE;
     }
 
@@ -192,7 +192,7 @@ public final class SkeletonBrain {
     /** Algo le dice donde esta un jugador: una trampa que salta. */
     public static void alert(MutantSkeleton mob, Player player) {
         SkeletonBrain brain = ReworkedSkeleton.of(mob).mutantrework$brain();
-        if (brain == null || !mob.isAlive() || !SkeletonCombat.canHarm(player)) return;
+        if (brain == null || !mob.isAlive() || !SkeletonCombat.canHarm(mob, player)) return;
         if (brain.prey == null) brain.discover(player);
         else if (brain.prey == player) brain.hunt.mark(player);
         if (!(mob.getTarget() instanceof Player)) mob.setTarget(player);

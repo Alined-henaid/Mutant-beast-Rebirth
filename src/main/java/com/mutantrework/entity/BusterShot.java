@@ -105,7 +105,7 @@ public class BusterShot extends Projectile implements Trailed {
     }
 
     private void pierce(ServerLevel level, MutantZombie mob, Vec3 motion) {
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(motion), ZombieCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(motion), other -> ZombieCombat.canHarm(this.getOwner(), other))) {
             if (!this.struck.add(living.getId())) continue;
             Vec3 push = ZombieCombat.flat(Vec3.ZERO, this.getDeltaMovement(), mob).scale(0.9).add(0.0, 0.3, 0.0);
             ZombieCombat.hit(mob, this, living, ReworkConfig.BUSTER.damage(1.0), push);

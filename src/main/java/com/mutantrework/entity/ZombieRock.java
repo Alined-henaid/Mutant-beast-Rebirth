@@ -114,7 +114,7 @@ public class ZombieRock extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && ZombieCombat.canHarm(target);
+        return target != this.getOwner() && ZombieCombat.canHarm(this.getOwner(), target);
     }
 
     private void shatter(ServerLevel level, MutantZombie mob, HitResult hit) {

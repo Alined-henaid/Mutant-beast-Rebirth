@@ -43,7 +43,7 @@ final class CloseAttacks {
             if (tick != 11) return;
             Vec3 facing = ZombieCombat.flat(this.mob.position(), this.aim, this.mob);
             Vec3 way = ZombieCombat.flat(this.mob.position(), this.target.position(), this.mob);
-            if (!SkeletonCombat.canHarm(this.target) || this.mob.distanceTo(this.target) > 4.3
+            if (!SkeletonCombat.canHarm(this.mob, this.target) || this.mob.distanceTo(this.target) > 4.3
                     || facing.dot(way) < 0.4 || !this.mob.hasLineOfSight(this.target)) return;
             if (SkeletonCombat.hit(this.mob, null, this.target, this.config.damage(1.0), way.scale(0.45).add(0.0, 0.2, 0.0))
                     && this.target instanceof ServerPlayer) {
@@ -87,7 +87,7 @@ final class CloseAttacks {
                 this.brain.forgetStrikes();
                 Vec3 facing = ZombieCombat.flat(this.mob.position(), this.aim, this.mob);
                 Vec3 way = ZombieCombat.flat(this.mob.position(), player.position(), this.mob);
-                this.holding = SkeletonCombat.canHarm(player) && this.mob.distanceTo(player) < 4.2 && facing.dot(way) > 0.3
+                this.holding = SkeletonCombat.canHarm(this.mob, player) && this.mob.distanceTo(player) < 4.2 && facing.dot(way) > 0.3
                         && this.mob.hasLineOfSight(player);
                 if (!this.holding) return; // retrocedio a tiempo
                 player.stopRiding();
@@ -95,7 +95,7 @@ final class CloseAttacks {
                 this.sound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 2.0F, 0.6F);
             }
             if (!this.holding) return;
-            if (!SkeletonCombat.canHarm(player) || player.level() != level || this.mob.distanceTo(player) > 7.0) {
+            if (!SkeletonCombat.canHarm(this.mob, player) || player.level() != level || this.mob.distanceTo(player) > 7.0) {
                 this.holding = false;
                 return;
             }

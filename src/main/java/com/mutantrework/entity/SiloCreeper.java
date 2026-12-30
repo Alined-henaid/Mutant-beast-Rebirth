@@ -135,7 +135,7 @@ public class SiloCreeper extends CreeperGadget implements Trailed {
         }
         // Al salir del agujero toca el suelo
         if (this.stateTicks > 3) {
-            HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, CreeperCombat::canHarm);
+            HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, other -> CreeperCombat.canHarm(mob, other));
             if (hit.getType() != HitResult.Type.MISS) {
                 this.setPos(hit.getLocation());
                 this.explode(level, mob, 3.0, ReworkConfig.SILO.damage(1.0), false);

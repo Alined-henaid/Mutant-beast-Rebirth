@@ -186,7 +186,7 @@ public class Rift extends Entity {
         mob.moveTo(this.getX(), this.getY() - HEIGHT, this.getZ(), yaw, 0.0F);
         mob.yBodyRot = mob.yHeadRot = yaw;
         // Fuera de la pelea no ataca a nadie: solo a quien lo saco
-        if (EndermanCombat.canHarm(guilty)) {
+        if (EndermanCombat.canHarm(mob, guilty)) {
             mob.setTarget(guilty);
             mob.setPersistentAngerTarget(guilty.getUUID());
             mob.startPersistentAngerTimer();

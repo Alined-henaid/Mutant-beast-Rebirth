@@ -1,5 +1,6 @@
 package com.mutantrework.zombie;
 
+import com.mutantrework.coop.Feud;
 import com.mutantrework.entity.SeveredArm;
 import com.mutantrework.coop.Truce;
 import com.mutantrework.vfx.Vfx;
@@ -40,11 +41,16 @@ public final class ZombieCombat {
         return Stage.isEnd(mob) ? Vfx.PURPLE_FIRE : Vfx.LAVA;
     }
 
-    public static boolean canHarm(Entity entity) {
-        return entity instanceof LivingEntity living && living.isAlive() && !Truce.spares(entity)
+    public static boolean canHarm(@Nullable Entity entity) {
+        return canHarm(null, entity);
+    }
+
+    /** @param attacker de quien es el ataque: en una pelea forzada puede danar a los suyos */
+    public static boolean canHarm(@Nullable Entity attacker, @Nullable Entity entity) {
+        return entity instanceof LivingEntity living && living.isAlive() && entity != attacker && !Truce.spares(attacker, entity)
                 && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
-                && !(entity instanceof MutantZombie) && !(entity instanceof ArmorBearer) && !(entity instanceof SeveredArm)
-                && !entity.getType().is(EntityTypeTags.ZOMBIES);
+                && !(entity instanceof ArmorBearer) && !(entity instanceof SeveredArm)
+                && (!(entity instanceof MutantZombie) && !entity.getType().is(EntityTypeTags.ZOMBIES) || Feud.fights(attacker, entity));
     }
 
     /**
@@ -77,7 +83,7 @@ public final class ZombieCombat {
         AABB box = new AABB(center.x - radius, center.y - down, center.z - radius,
                 center.x + radius, center.y + up, center.z + radius);
         List<LivingEntity> found = new ArrayList<>();
-        for (LivingEntity entity : mob.level().getEntitiesOfClass(LivingEntity.class, box, ZombieCombat::canHarm)) {
+        for (LivingEntity entity : mob.level().getEntitiesOfClass(LivingEntity.class, box, other -> ZombieCombat.canHarm(mob, other))) {
             double reach = radius + entity.getBbWidth() * 0.5;
             double x = entity.getX() - center.x;
             double z = entity.getZ() - center.z;

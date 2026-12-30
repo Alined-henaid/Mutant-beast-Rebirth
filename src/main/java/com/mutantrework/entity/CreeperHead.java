@@ -103,7 +103,7 @@ public class CreeperHead extends CreeperGadget implements Trailed {
             this.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 1.5F, 0.8F);
             return;
         }
-        if (target == null || !CreeperCombat.canHarm(target) || target.distanceToSqr(this) > RANGE * RANGE) return;
+        if (target == null || !CreeperCombat.canHarm(mob, target) || target.distanceToSqr(this) > RANGE * RANGE) return;
         Vec3 way = target.position().subtract(this.position());
         this.setYRot(Mth.approachDegrees(this.getYRot(), (float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90.0F, 9.0F));
         int step = this.stateTicks % EVERY;

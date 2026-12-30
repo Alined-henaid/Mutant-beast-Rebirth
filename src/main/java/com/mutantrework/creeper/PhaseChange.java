@@ -63,7 +63,7 @@ final class PhaseChange extends CreeperAttack {
             Vec3 from = this.mob.position().add(way.scale(0.6)).add(0.0, GEAR[i] == 4 ? 3.0 : GEAR[i] == 5 ? 2.0 : 0.6, 0.0);
             Vfx.send(level, VfxType.PART, from, way.scale(0.3).add(0.0, 0.4, 0.0), GEAR[i] + (Stage.isEnd(this.mob) ? Vfx.END_PART : 0), 0xFFFFFF, 100, null);
         }
-        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(4.0), CreeperCombat::canHarm)) {
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(4.0), other -> CreeperCombat.canHarm(this.mob, other))) {
             Vec3 push = com.mutantrework.zombie.ZombieCombat.flat(this.mob.position(), near.position(), this.mob).scale(1.0).add(0.0, 0.4, 0.0);
             CreeperCombat.hit(this.mob, this.mob.damageSources().mobAttack(this.mob), near, 3.0F, push);
         }

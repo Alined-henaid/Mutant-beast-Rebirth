@@ -64,7 +64,7 @@ final class BodyAttacks {
             if (tick != EndermanAction.FIST_HIT) return;
             Vec3 way = Vec3.directionFromRotation(0.0F, this.mob.yBodyRot);
             Vec3 point = this.at(2.8, 0.0, 1.0);
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(REACH, 1.0, REACH), EndermanCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(REACH, 1.0, REACH), other -> EndermanCombat.canHarm(this.mob, other))) {
                 Vec3 flat = ZombieCombat.flat(this.mob.position(), living.position(), this.mob);
                 if (this.mob.distanceTo(living) > REACH || flat.dot(way) < 0.45 || !this.mob.hasLineOfSight(living)) continue;
                 EndermanCombat.hit(this.mob, living, ReworkConfig.VOID_FIST.damage(1.0), flat.scale(0.8).add(0.0, 0.25, 0.0));
@@ -116,7 +116,7 @@ final class BodyAttacks {
         private void wave(ServerLevel level) {
             Vfx.send(level, VfxType.ROAR_WAVE, this.mob.position().add(0.0, 2.6, 0.0), (float) EndermanAction.ROAR_REACH, Vfx.ENDERMAN, 22);
             this.sound(SoundEvents.WARDEN_SONIC_BOOM, 1.2F, 0.5F);
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(10.0), EndermanCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(10.0), other -> EndermanCombat.canHarm(this.mob, other))) {
                 if (this.mob.distanceTo(living) > 10.0 || ReworkConfig.VOID_ROAR.damage(1.0) <= 0.0F) continue;
                 EndermanCombat.hit(this.mob, living, ReworkConfig.VOID_ROAR.damage(1.0),
                         ZombieCombat.flat(this.mob.position(), living.position(), this.mob).scale(0.35));

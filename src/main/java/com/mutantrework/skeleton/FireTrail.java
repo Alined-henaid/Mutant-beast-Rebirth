@@ -60,7 +60,7 @@ final class FireTrail {
         int reached = Math.min(this.age, this.length);
         AABB area = new AABB(this.points[0], this.points[reached]).inflate(WIDTH + 1.0, 4.0, WIDTH + 1.0);
         Set<Integer> burnt = new HashSet<>();
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area, SkeletonCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area, other -> SkeletonCombat.canHarm(this.mob, other))) {
             if (living.fireImmune() || living.invulnerableTime > 10) continue;
             AABB box = living.getBoundingBox();
             for (int i = 0; i <= reached; i++) {

@@ -143,7 +143,7 @@ public final class HuntPack {
         }
         int t = this.huntTick();
         List<SpiderPig> all = this.mounted();
-        if (all.size() < 3 || !PigCombat.canHarm(this.prey) || this.isAnyHooked(all) || t > END) {
+        if (all.size() < 3 || !PigCombat.canHarm(all.get(0), this.prey) || this.isAnyHooked(all) || t > END) {
             this.endHunt(level, null);
             return;
         }
@@ -225,7 +225,7 @@ public final class HuntPack {
             SpiderPig pig = all.get(i);
             Vec3 a = pig.position();
             Vec3 b = all.get((i + 1) % 3).position();
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, pig.getBoundingBox().minmax(all.get((i + 1) % 3).getBoundingBox()).inflate(0.5), PigCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, pig.getBoundingBox().minmax(all.get((i + 1) % 3).getBoundingBox()).inflate(0.5), other -> PigCombat.canHarm(pig, other))) {
                 if (living.invulnerableTime > 10) continue;
                 if (living.getBoundingBox().inflate(0.15).clip(a.add(0.0, 0.5, 0.0), b.add(0.0, 0.5, 0.0)).isEmpty()
                         && living.getBoundingBox().inflate(0.15).clip(a.add(0.0, 1.3, 0.0), b.add(0.0, 1.3, 0.0)).isEmpty()) continue;

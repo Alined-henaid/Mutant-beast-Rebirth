@@ -1,5 +1,6 @@
 package com.mutantrework.enderman;
 
+import com.mutantrework.coop.Feud;
 import com.mutantrework.stage.Stage;
 import com.mutantrework.ReworkConfig;
 import com.mutantrework.vfx.Vfx;
@@ -29,10 +30,15 @@ public final class EndermanCombat {
     }
 
     public static boolean canHarm(@Nullable Entity entity) {
-        return entity instanceof LivingEntity living && living.isAlive() && !com.mutantrework.coop.Truce.spares(entity)
+        return canHarm(null, entity);
+    }
+
+    /** @param attacker de quien es el ataque: en una pelea forzada puede danar a los suyos */
+    public static boolean canHarm(@Nullable Entity attacker, @Nullable Entity entity) {
+        return entity instanceof LivingEntity living && living.isAlive() && entity != attacker && !com.mutantrework.coop.Truce.spares(attacker, entity)
                 && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
-                && !(entity instanceof MutantEnderman) && !(entity instanceof EnderMan)
-                && !(entity instanceof com.mutantrework.entity.Impostor);
+                && !(entity instanceof com.mutantrework.entity.Impostor)
+                && (!(entity instanceof MutantEnderman) && !(entity instanceof EnderMan) || Feud.fights(attacker, entity));
     }
 
     /** Golpea. Si lo bloquea con el escudo no hace dano, pero lo deja sin escudo un rato. */
@@ -57,7 +63,7 @@ public final class EndermanCombat {
 
     /** Estallido de su teletransporte. El original divide entre cero si esta alineado. */
     public static void teleportBurst(MutantEnderman mob) {
-        for (LivingEntity living : mob.level().getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(2.0), EndermanCombat::canHarm)) {
+        for (LivingEntity living : mob.level().getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(2.0), other -> EndermanCombat.canHarm(mob, other))) {
             if (living.distanceToSqr(mob) > 9.0) continue;
             hit(mob, living, 4.0F, ZombieCombat.flat(mob.position(), living.position(), mob).scale(0.9).add(0.0, 0.3, 0.0));
         }

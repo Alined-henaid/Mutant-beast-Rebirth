@@ -1,5 +1,6 @@
 package com.mutantrework.skeleton;
 
+import com.mutantrework.coop.Feud;
 import net.minecraft.world.entity.Mob;
 import com.mutantrework.coop.Truce;
 import com.mutantrework.entity.SeveredArm;
@@ -31,10 +32,15 @@ public final class SkeletonCombat {
     }
 
     public static boolean canHarm(@Nullable Entity entity) {
-        return entity instanceof LivingEntity living && living.isAlive() && !Truce.spares(entity)
+        return canHarm(null, entity);
+    }
+
+    /** @param attacker de quien es el ataque: en una pelea forzada puede danar a los suyos */
+    public static boolean canHarm(@Nullable Entity attacker, @Nullable Entity entity) {
+        return entity instanceof LivingEntity living && living.isAlive() && entity != attacker && !Truce.spares(attacker, entity)
                 && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
-                && !(entity instanceof MutantSkeleton) && !(entity instanceof SeveredArm)
-                && !entity.getType().is(EntityTypeTags.SKELETONS);
+                && !(entity instanceof SeveredArm)
+                && (!(entity instanceof MutantSkeleton) && !entity.getType().is(EntityTypeTags.SKELETONS) || Feud.fights(attacker, entity));
     }
 
     /** @return si el golpe entro sin ser bloqueado con el escudo */
@@ -53,7 +59,7 @@ public final class SkeletonCombat {
 
     /** Explosion que no rompe bloques. Dano completo hasta la mitad del radio y la mitad en el borde. */
     public static void blast(ServerLevel level, Mob mob, Entity weapon, Vec3 pos, double radius, float damage, int color) {
-        burst(level, pos, radius, weapon, living -> {
+        burst(level, mob, pos, radius, weapon, living -> {
             Vec3 way = living.getBoundingBox().getCenter().subtract(pos);
             double share = Mth.clampedLerp(1.0, 0.5, way.length() / radius * 2.0 - 1.0);
             Vec3 push = ZombieCombat.flat(pos, living.position(), mob).scale(0.7).add(0.0, 0.35, 0.0);
@@ -65,8 +71,8 @@ public final class SkeletonCombat {
     }
 
     /** Recorre a los danables dentro de una esfera que no esten detras de una pared. */
-    public static void burst(Level level, Vec3 pos, double radius, Entity weapon, Consumer<LivingEntity> action) {
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), SkeletonCombat::canHarm)) {
+    public static void burst(Level level, @Nullable Entity mob, Vec3 pos, double radius, Entity weapon, Consumer<LivingEntity> action) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), other -> SkeletonCombat.canHarm(mob, other))) {
             if (living.getBoundingBox().distanceToSqr(pos) > radius * radius) continue;
             if (isOpen(level, pos, living.getEyePosition(), weapon) || isOpen(level, pos, living.position().add(0.0, 0.3, 0.0), weapon)) {
                 action.accept(living);

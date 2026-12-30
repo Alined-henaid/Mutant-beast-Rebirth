@@ -113,7 +113,7 @@ public class GunBullet extends Projectile implements Trailed {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && CreeperCombat.canHarm(target);
+        return target != this.getOwner() && CreeperCombat.canHarm(this.getOwner(), target);
     }
 
     @Override

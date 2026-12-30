@@ -180,8 +180,8 @@ public class HunterBolt extends Projectile implements Trailed {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && SkeletonCombat.canHarm(target)
-                && !(this.getOwner() instanceof MutantZombie && !ZombieCombat.canHarm(target));
+        return target != this.getOwner() && SkeletonCombat.canHarm(this.getOwner(), target)
+                && !(this.getOwner() instanceof MutantZombie && !ZombieCombat.canHarm(this.getOwner(), target));
     }
 
     private void strike(ServerLevel level, Mob mob, LivingEntity living, Vec3 pos) {

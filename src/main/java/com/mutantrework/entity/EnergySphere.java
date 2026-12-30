@@ -53,7 +53,7 @@ public class EnergySphere extends CreeperGadget {
         if (this.stateTicks % 20 == 0) this.playSound(SoundEvents.BEACON_AMBIENT, 1.5F, 1.4F);
         boolean pulse = this.stateTicks % 10 == 9;
         Vec3 center = this.center();
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(RADIUS), CreeperCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(RADIUS), other -> CreeperCombat.canHarm(mob, other))) {
             if (living.distanceToSqr(center) > RADIUS * RADIUS) continue;
             // A los jugadores los mueve su propio cliente
             if (!(living instanceof Player)) this.pull(living);

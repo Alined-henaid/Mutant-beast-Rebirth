@@ -22,7 +22,7 @@ public class CreeperChaseGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return CreeperCombat.canHarm(this.mob.getTarget());
+        return CreeperCombat.canHarm(this.mob, this.mob.getTarget());
     }
 
     @Override

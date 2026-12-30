@@ -225,13 +225,13 @@ public final class PigBrain {
         if (prey != null && this.mob.getTarget() == prey) this.lonely = 0;
         LivingEntity target = this.mob.getTarget();
         if (target != null) {
-            boolean lost = !PigCombat.canHarm(target) || target.level() != this.mob.level()
+            boolean lost = !PigCombat.canHarm(this.mob, target) || target.level() != this.mob.level()
                     || !(target instanceof Player && Hunt.isEndless()) && this.mob.distanceToSqr(target) > CHASE * CHASE;
             this.unseen = this.mob.hasLineOfSight(target) ? 0 : this.unseen + 10;
             if (lost || this.unseen > 600 && !Hunt.isEndless()) this.mob.setTarget(null);
             else return;
         }
-        Player near = this.mob.level().getNearestPlayer(this.mob.getX(), this.mob.getY(), this.mob.getZ(), 32.0, PigCombat::canHarm);
+        Player near = this.mob.level().getNearestPlayer(this.mob.getX(), this.mob.getY(), this.mob.getZ(), 32.0, other -> PigCombat.canHarm(this.mob, other));
         if (near != null && this.mob.hasLineOfSight(near)) {
             this.mob.setTarget(near);
             this.unseen = 0;
@@ -325,7 +325,7 @@ public final class PigBrain {
             this.vanish();
             return;
         }
-        Player near = level.getNearestPlayer(this.mob.getX(), this.mob.getY(), this.mob.getZ(), NOTICE, PigCombat::canHarm);
+        Player near = level.getNearestPlayer(this.mob.getX(), this.mob.getY(), this.mob.getZ(), NOTICE, other -> PigCombat.canHarm(this.mob, other));
         if (near == null || !this.mob.hasLineOfSight(near)) return;
         if (pack != null) pack.alert(level, this.mob, near);
         else this.wake(level, near);
@@ -373,7 +373,7 @@ public final class PigBrain {
         }
         if (this.state.mutantrework$has(ReworkedPig.WEAK)) return;
         if (pack != null && attacker != null) pack.hurt(level, this.mob);
-        if (this.mob.getTarget() == null && attacker instanceof LivingEntity living && PigCombat.canHarm(living)) this.mob.setTarget(living);
+        if (this.mob.getTarget() == null && attacker instanceof LivingEntity living && PigCombat.canHarm(this.mob, living)) this.mob.setTarget(living);
         // Una flecha lo tumba del techo
         if (shot && this.state.mutantrework$surface() == Direction.UP) {
             PigCrawler.drop(this.mob);

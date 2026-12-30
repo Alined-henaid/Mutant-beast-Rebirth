@@ -93,7 +93,7 @@ Diseño del mismo txt (sección 3 y mecánicas 4.1 a 4.3 del esqueleto). Código
 Diseño pedido por el usuario. Código en `stage/`, `coop/` y los paquetes de cada mutante. Cambia lo dicho arriba: la vida es el doble (zombie 400, esqueleto 360, creeper 400, enderman 500).
 - [x] Tres etapas: inicio, primer viaje al Nether y primera entrada al End. Suben para todo el mundo; cada mutante conserva la suya. Se apagan con `stages`. Cada subida muestra un mensaje a todos, una sola vez por mundo y en inglés también con el juego en español (textos del usuario)
 - [x] 12 huevos (mutante y etapa) y el del cerdo araña domado
-- [x] Tregua (`truce`, en `coop/Truce`): los ataques de un mutante, de lo que lanza y de lo que invoca no dañan, empujan ni dan efectos a otros mutantes, en ninguna etapa. Única excepción: la explosión con la que muere el creeper. Tampoco dañan ni persiguen a otros mobs (`spareMobs`), salvo que otro mod les ponga ese mob como objetivo; la explosión final del creeper sí los daña, pero no los atrae. Todo ataque nuevo debe filtrar con `canHarm` o `Truce.spares`
+- [x] Tregua (`truce`, en `coop/Truce`): los ataques de un mutante, de lo que lanza y de lo que invoca no dañan, empujan ni dan efectos a otros mutantes, en ninguna etapa. Única excepción: la explosión con la que muere el creeper. Tampoco dañan ni persiguen a otros mobs (`spareMobs`), salvo las peleas de la fase 5.12; la explosión final del creeper sí los daña, pero no los atrae. Todo ataque nuevo debe filtrar con `canHarm(atacante, víctima)` o `Truce.spares(atacante, víctima)`
 - [x] Etapa 1: aspecto sencillo, ataques originales y unos pocos nuevos; sin cazadores
 - [x] Etapa 2: rocas en marcha, agarre con forcejeo, piezas que se caen, cadenas en los portales, más movilidad
 - [x] Etapa 3: netherite y fuego morado, giro con hacha, esqueleto wither con acero, ametralladoras, enderman reforzado
@@ -150,6 +150,13 @@ Diseño pedido por el usuario. Código en `stage/`, `coop/` y los paquetes de ca
 - [x] Cerdo araña montado: la cámara va sobre el lomo y derecha (solo se inclinan el cerdo y el jugador; `vfxPigCamera` hace que gire con ellos) y el salto sube según la carga, hasta 4 bloques (`pigJump`)
 - [x] Cerdo araña montado: sube y baja solo los escalones de 1 bloque en suelo, pared y techo; WASD y ratón responden igual en cualquier superficie
 - [x] Hacha: agarrada por el mango en el golem, el esqueleto y las manos del jugador
+
+## Fase 5.12: peleas con otros mobs
+- [x] Los golpes, proyectiles y efectos de los demás mobs rebotan en los mutantes, con chispas y sonido (`bounceMobs`)
+- [x] Golems de hierro y de nieve (también el mutante), lobos, zorros, guardias y mobs con dueño (cerdo araña y minicreeper domados) sí los dañan, y el mutante responde (`defenderFeud`). Lista ampliable: tag `mutantrework:defenders`. No llaman a otros mutantes; eso solo pasa con Warden y Wither
+- [x] Otro mod puede forzar con `setTarget` una pelea entre dos mutantes, o entre un mutante y cualquier mob, desde los dos lados (`forcedFights`). A los que miran no les afecta
+- [x] Al morir el rival, o sin golpes entre ellos (30 s; 60 s si es forzada), vuelve a por el jugador
+- [ ] Probar en partida real: con una vara de pelea de verdad, chispas del rebote con shaders y equilibrio
 
 ## Fase 6: recompensas
 - [ ] Hulk Hammer: golpe cargado con onda según el tiempo de carga

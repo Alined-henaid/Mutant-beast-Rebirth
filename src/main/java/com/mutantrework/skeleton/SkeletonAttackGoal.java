@@ -46,7 +46,7 @@ public class SkeletonAttackGoal extends AnimationGoal<MutantSkeleton> {
     public boolean canUse() {
         LivingEntity target = this.mob.getTarget();
         if (this.brain.pause > 0 || this.mob.isAnimationPlaying() || !this.mob.onGround() && !this.mob.isInWater()) return false;
-        if (target == null || !SkeletonCombat.canHarm(target)) return this.arriveOnly() || this.fetchOnly();
+        if (target == null || !SkeletonCombat.canHarm(this.mob, target)) return this.arriveOnly() || this.fetchOnly();
         double distance = this.mob.distanceTo(target);
         boolean sight = this.mob.hasLineOfSight(target);
         boolean netted = this.brain.isNetting(target);

@@ -252,7 +252,7 @@ final class ShotAttacks {
             Vec3 end = pos.add(dir.scale(length));
             Vfx.send(level, VfxType.SONIC, pos, dir.scale(length), 1.2F, Vfx.SCULK, 14, null);
             this.mob.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 1.0F);
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, end).inflate(WIDTH + 1.0), SkeletonCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, end).inflate(WIDTH + 1.0), other -> SkeletonCombat.canHarm(this.mob, other))) {
                 AABB box = living.getBoundingBox().inflate(WIDTH);
                 if (!box.contains(pos) && box.clip(pos, end).isEmpty()) continue;
                 if (living.hurt(level.damageSources().sonicBoom(this.mob), this.config.damage(1.0))) {

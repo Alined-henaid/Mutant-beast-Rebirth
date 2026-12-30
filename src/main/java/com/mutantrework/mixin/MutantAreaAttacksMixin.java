@@ -16,6 +16,6 @@ import java.util.List;
 abstract class MutantAreaAttacksMixin {
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"))
     private List<Entity> mutantrework$spareMutants(List<Entity> found) {
-        return Truce.filter(found);
+        return Truce.filter(((AnimationGoalAccessor) this).mutantrework$mob(), found);
     }
 }

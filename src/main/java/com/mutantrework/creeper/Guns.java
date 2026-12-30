@@ -72,7 +72,7 @@ public final class Guns extends CreeperAttack {
     @Override
     void tick(ServerLevel level, int tick) {
         // El cambio de fase no espera a que se vacien los cargadores
-        if (this.brain.wantedPhase() > this.brain.phase() || !CreeperCombat.canHarm(this.target) && tick < CreeperAction.GUNS_END) {
+        if (this.brain.wantedPhase() > this.brain.phase() || !CreeperCombat.canHarm(this.mob, this.target) && tick < CreeperAction.GUNS_END) {
             this.finish();
             return;
         }

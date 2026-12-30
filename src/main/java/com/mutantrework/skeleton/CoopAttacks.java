@@ -58,7 +58,7 @@ final class CoopAttacks {
             if (tick != HIT) return;
             Vec3 dir = ZombieCombat.flat(this.mob.position(), this.aim, this.mob);
             Vec3 pos = this.mob.position().add(dir.scale(2.6));
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(REACH, 1.5, REACH), SkeletonCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(REACH, 1.5, REACH), other -> SkeletonCombat.canHarm(this.mob, other))) {
                 Vec3 way = living.position().subtract(this.mob.position());
                 double distance = way.horizontalDistance();
                 if (distance - living.getBbWidth() * 0.5 > REACH || distance > 1.2 && way.x * dir.x + way.z * dir.z < distance * 0.7

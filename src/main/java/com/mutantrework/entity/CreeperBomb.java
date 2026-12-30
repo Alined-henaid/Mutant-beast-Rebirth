@@ -66,7 +66,7 @@ public class CreeperBomb extends CreeperGadget implements Trailed {
             motion = motion.add(0.0, -GRAVITY, 0.0);
         }
         this.setDeltaMovement(motion);
-        HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, entity -> !parachute && CreeperCombat.canHarm(entity));
+        HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, entity -> !parachute && CreeperCombat.canHarm(mob, entity));
         if (hit.getType() == HitResult.Type.MISS && this.stateTicks < 160) {
             this.setPos(this.position().add(motion));
             return;

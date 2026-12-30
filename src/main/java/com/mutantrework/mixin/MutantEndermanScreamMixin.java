@@ -13,6 +13,6 @@ import java.util.List;
 abstract class MutantEndermanScreamMixin {
     @ModifyExpressionValue(method = {"updateScreamEntities", "tickDeath"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"))
     private List<Entity> mutantrework$spareMutants(List<Entity> found) {
-        return Truce.filter(found);
+        return Truce.filter((Entity) (Object) this, found);
     }
 }

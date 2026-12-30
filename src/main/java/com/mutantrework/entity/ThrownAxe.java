@@ -167,7 +167,7 @@ public class ThrownAxe extends Projectile implements Trailed {
             area = area == null ? boxes[i] : area.minmax(boxes[i]);
         }
         if (area == null) return;
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area, ZombieCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area, other -> ZombieCombat.canHarm(this.getOwner(), other))) {
             for (int i = 0; i < COPIES && boxes[i] != null; i++) {
                 int hits = this.echoed.getOrDefault(living.getId(), 0);
                 if (Integer.bitCount(hits) >= COPY_HITS) break;
@@ -186,7 +186,7 @@ public class ThrownAxe extends Projectile implements Trailed {
     /** @return si ya la atrapo alguien */
     private boolean glide(ServerLevel level, MutantZombie mob) {
         Vec3 motion = this.getDeltaMovement();
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(motion).inflate(0.5), ZombieCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(motion).inflate(0.5), other -> ZombieCombat.canHarm(this.getOwner(), other))) {
             if (!this.struck.add(living.getId())) continue;
             Vec3 push = ZombieCombat.flat(Vec3.ZERO, motion, mob).scale(0.8).add(0.0, 0.3, 0.0);
             // El hachazo de enojo es el mas fuerte: de vuelta pega la mitad
@@ -226,7 +226,7 @@ public class ThrownAxe extends Projectile implements Trailed {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && ZombieCombat.canHarm(target);
+        return target != this.getOwner() && ZombieCombat.canHarm(this.getOwner(), target);
     }
 
     private void chase(ServerLevel level, MutantZombie mob, LivingEntity prey) {

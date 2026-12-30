@@ -14,6 +14,6 @@ abstract class WitherBossMixin {
     @ModifyExpressionValue(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;"))
     private Entity mutantrework$rivalsHurt(Entity attacker) {
         // Solo afecta a esa comprobacion: el dano sigue llevando a su autor
-        return attacker != null && Feud.rival(attacker) == (Object) this ? null : attacker;
+        return attacker != null && Feud.fights(attacker, (WitherBoss) (Object) this) ? null : attacker;
     }
 }

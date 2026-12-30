@@ -246,7 +246,7 @@ public class SkeletonTrap extends Entity implements Trailed {
         Vfx.send(level, VfxType.STUN, pos, 3.5F, Vfx.HUNTER, 14);
         this.playSound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 2.5F, 0.6F);
         this.playSound(SoundEvents.ILLUSIONER_CAST_SPELL, 1.5F, 0.6F);
-        SkeletonCombat.burst(level, pos, 4.0, this, living -> {
+        SkeletonCombat.burst(level, mob, pos, 4.0, this, living -> {
             SkeletonCombat.hit(mob, this, living, this.damage, Vec3.ZERO);
             living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120), mob);
             living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160), mob);

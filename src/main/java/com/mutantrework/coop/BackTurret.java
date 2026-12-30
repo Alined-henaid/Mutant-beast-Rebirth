@@ -27,7 +27,7 @@ public final class BackTurret {
     public void tick(ServerLevel level) {
         LivingEntity target = this.mob.getTarget();
         if (this.reload > 0) this.reload--;
-        if (this.reload > 0 || this.mob.tickCount % 4 != 0 || target == null || !ZombieCombat.canHarm(target)
+        if (this.reload > 0 || this.mob.tickCount % 4 != 0 || target == null || !ZombieCombat.canHarm(this.mob, target)
                 || this.mob.distanceToSqr(target) > RANGE * RANGE) return;
         Vec3 from = this.mob.position().add(ZombieCombat.facing(this.mob).scale(-0.4)).add(0.0, 3.7, 0.0);
         Vec3 aim = target.getBoundingBox().getCenter();

@@ -108,7 +108,7 @@ public class CreeperDrill extends CreeperGadget implements Trailed {
         Vec3 dir = this.dir();
         Vec3 pos = this.position();
         DamageSource source = level.damageSources().explosion(this, mob);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(RANGE), CreeperCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(RANGE), other -> CreeperCombat.canHarm(mob, other))) {
             Vec3 way = living.getBoundingBox().getCenter().subtract(pos);
             double distance = way.length();
             // Pegado al jugador alcanza en todas direcciones

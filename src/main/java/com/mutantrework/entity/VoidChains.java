@@ -79,7 +79,7 @@ public class VoidChains extends EndermanGadget {
         this.playSound(SoundEvents.CHAIN_PLACE, 2.0F, 0.7F);
         double best = Double.MAX_VALUE;
         AABB zone = new AABB(this.position(), this.position()).inflate(RADIUS, 0.0, RADIUS).expandTowards(0.0, 2.4, 0.0);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, zone, EndermanCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, zone, other -> EndermanCombat.canHarm(this.owner(), other))) {
             double x = living.getX() - this.getX();
             double z = living.getZ() - this.getZ();
             double reach = RADIUS + living.getBbWidth() * 0.25;

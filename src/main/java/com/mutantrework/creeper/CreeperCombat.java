@@ -1,5 +1,6 @@
 package com.mutantrework.creeper;
 
+import com.mutantrework.coop.Feud;
 import com.mutantrework.entity.SeveredArm;
 import com.mutantrework.coop.Truce;
 import com.mutantrework.stage.Stage;
@@ -49,17 +50,23 @@ public final class CreeperCombat {
     }
 
     public static boolean canHarm(@Nullable Entity entity) {
-        return entity instanceof LivingEntity living && living.isAlive() && !Truce.spares(entity)
+        return canHarm(null, entity);
+    }
+
+    /** @param attacker de quien es el ataque: en una pelea forzada puede danar a los suyos */
+    public static boolean canHarm(@Nullable Entity attacker, @Nullable Entity entity) {
+        return entity instanceof LivingEntity living && living.isAlive() && entity != attacker && !Truce.spares(attacker, entity)
                 && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
-                && !(entity instanceof MutantCreeper) && !(entity instanceof SeveredArm) && !(entity instanceof Creeper)
-                && !(entity instanceof CreeperMinion minion && !minion.isTame());
+                && !(entity instanceof SeveredArm)
+                && (!(entity instanceof MutantCreeper) && !(entity instanceof Creeper) && !(entity instanceof CreeperMinion minion && !minion.isTame())
+                || Feud.fights(attacker, entity));
     }
 
     /** Explosion de radio {@code radius}: dano completo hasta la mitad y la mitad en el borde. */
     public static void blast(ServerLevel level, MutantCreeper mob, Entity weapon, Vec3 pos, double radius, float damage,
                              boolean breaksBlocks) {
         DamageSource source = level.damageSources().explosion(weapon, mob);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), CreeperCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), other -> CreeperCombat.canHarm(mob, other))) {
             if (living.getBoundingBox().distanceToSqr(pos) > radius * radius) continue;
             Vec3 open = pos.add(0.0, 0.3, 0.0);
             if (!SkeletonCombat.isOpen(level, open, living.getEyePosition(), weapon)

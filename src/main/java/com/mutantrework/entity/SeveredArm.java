@@ -127,7 +127,7 @@ public class SeveredArm extends Mob implements Enemy {
 
     private void fall(ServerLevel level, MutantSkeleton mob) {
         if (!this.struck) {
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.3), SkeletonCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.3), other -> SkeletonCombat.canHarm(mob, other))) {
                 this.struck = true;
                 Vec3 push = ZombieCombat.flat(Vec3.ZERO, this.getDeltaMovement(), mob).scale(0.8).add(0.0, 0.3, 0.0);
                 SkeletonCombat.hit(mob, this, living, ReworkConfig.ARM_THROW.damage(1.0), push);
@@ -143,7 +143,7 @@ public class SeveredArm extends Mob implements Enemy {
 
     private void shoot(ServerLevel level, MutantSkeleton mob) {
         LivingEntity target = mob.getTarget();
-        boolean sees = target != null && SkeletonCombat.canHarm(target) && this.distanceToSqr(target) < RANGE * RANGE
+        boolean sees = target != null && SkeletonCombat.canHarm(mob, target) && this.distanceToSqr(target) < RANGE * RANGE
                 && this.hasLineOfSight(target);
         if (!sees) {
             this.reload = Math.max(this.reload, LOAD + 1);

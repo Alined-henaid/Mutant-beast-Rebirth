@@ -70,7 +70,7 @@ final class GrabAttack extends ZombieAttack {
     private void snatch(ServerLevel level) {
         this.sound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.5F, 0.6F);
         Vec3 way = ZombieCombat.flat(this.mob.position(), this.target.position(), this.mob);
-        if (!ZombieCombat.canHarm(this.target) || this.mob.distanceTo(this.target) > REACH || way.dot(this.dir) < 0.6
+        if (!ZombieCombat.canHarm(this.mob, this.target) || this.mob.distanceTo(this.target) > REACH || way.dot(this.dir) < 0.6
                 || !this.sameHeight(this.target) || !this.mob.hasLineOfSight(this.target)) return;
         // El escudo lo evita
         if (!ZombieCombat.hit(this.mob, null, this.target, this.config.damage(0.15), Vec3.ZERO) || !this.target.isAlive()) return;

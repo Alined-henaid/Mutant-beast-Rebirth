@@ -124,7 +124,7 @@ public class VoidArm extends EndermanGadget {
         Vec3 to = level.clip(new ClipContext(from, this.position().add(this.tip()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
         this.playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5F, 0.6F);
         Vec3 way = ZombieCombat.flat(from, to, mob);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(0.6), EndermanCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(0.6), other -> EndermanCombat.canHarm(mob, other))) {
             if (living.getBoundingBox().inflate(0.35).clip(from, to).isEmpty()) continue;
             EndermanCombat.hit(mob, living, ReworkConfig.PORTAL_FISTS.damage(1.0), way.scale(0.5).add(0.0, 0.2, 0.0));
             Vfx.send(level, VfxType.RIPPLE, to, way, 0.7F, Vfx.ENDERMAN, 7, null);

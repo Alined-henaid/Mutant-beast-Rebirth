@@ -1,5 +1,6 @@
 package com.mutantrework.pig;
 
+import com.mutantrework.coop.Feud;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -35,8 +36,13 @@ public final class PigCombat {
 
     /** Los esqueletos son de los suyos; los demas cerdos arana, no. */
     public static boolean canHarm(@Nullable Entity entity) {
-        return SkeletonCombat.canHarm(entity) && !(entity instanceof PigHunter)
-                && !(entity instanceof SpiderPig pig && !pig.isTame() && ReworkedPig.of(pig).mutantrework$role() != RiderRole.NONE);
+        return canHarm(null, entity);
+    }
+
+    public static boolean canHarm(@Nullable Entity attacker, @Nullable Entity entity) {
+        return SkeletonCombat.canHarm(attacker, entity) && (!(entity instanceof PigHunter)
+                && !(entity instanceof SpiderPig pig && !pig.isTame() && ReworkedPig.of(pig).mutantrework$role() != RiderRole.NONE)
+                || Feud.fights(attacker, entity));
     }
 
     /** Un cuarto mas de velocidad, para siempre. */
@@ -71,7 +77,7 @@ public final class PigCombat {
 
     /** Todos los danables a esa distancia o menos, sin paredes por medio. */
     public static void around(SpiderPig mob, Vec3 pos, double radius, Consumer<LivingEntity> action) {
-        for (LivingEntity living : mob.level().getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), PigCombat::canHarm)) {
+        for (LivingEntity living : mob.level().getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(radius), other -> PigCombat.canHarm(mob, other))) {
             if (living.getBoundingBox().distanceToSqr(pos) > radius * radius) continue;
             if (SkeletonCombat.isOpen(mob.level(), pos.add(0.0, 0.3, 0.0), living.getBoundingBox().getCenter(), mob)) action.accept(living);
         }

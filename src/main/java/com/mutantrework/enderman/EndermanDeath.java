@@ -57,7 +57,7 @@ public final class EndermanDeath {
     private static void push(ServerLevel level, MutantEnderman mob) {
         for (Entity entity : level.getEntities(mob, mob.getBoundingBox().inflate(PUSH_RADIUS, 3.0, PUSH_RADIUS), EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
             double distance = entity.distanceTo(mob);
-            if (entity.noPhysics || entity instanceof MutantEnderman || Truce.spares(entity) || distance > PUSH_RADIUS) continue;
+            if (entity.noPhysics || entity instanceof MutantEnderman || Truce.spares(mob, entity) || distance > PUSH_RADIUS) continue;
             double force = 0.5 + 0.9 * (1.0 - distance / PUSH_RADIUS);
             if (entity instanceof LivingEntity living) force *= Math.max(0.0, 1.0 - ZombieCombat.resistance(living));
             Vec3 way = ZombieCombat.flat(mob.position(), entity.position(), mob);

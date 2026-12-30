@@ -65,7 +65,7 @@ public class DashGoal extends AnimationGoal<MutantSkeleton> {
     @Override
     public boolean canUse() {
         LivingEntity target = this.mob.getTarget();
-        if (this.brain.dashWait > 0 || !ReworkConfig.SKELETON_DASH.get() || target == null || !SkeletonCombat.canHarm(target)
+        if (this.brain.dashWait > 0 || !ReworkConfig.SKELETON_DASH.get() || target == null || !SkeletonCombat.canHarm(this.mob, target)
                 || this.mob.isAnimationPlaying() || !this.mob.onGround() || this.mob.isInWater() || this.mob.isPassenger()
                 || this.brain.isNetting(target) || this.brain.parcel() != null) return false;
         boolean escape = this.brain.isCrowded();
@@ -179,7 +179,7 @@ public class DashGoal extends AnimationGoal<MutantSkeleton> {
         this.last = here;
         if (dir.lengthSqr() < 1.0E-4) return;
         dir = dir.normalize();
-        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, path, SkeletonCombat::canHarm)) {
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, path, other -> SkeletonCombat.canHarm(this.mob, other))) {
             // Que un muro o un techo por medio lo proteja
             if (this.pushed.contains(victim.getId()) || !this.mob.hasLineOfSight(victim)) continue;
             this.pushed.add(victim.getId());

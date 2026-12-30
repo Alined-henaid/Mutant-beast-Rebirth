@@ -88,7 +88,7 @@ public class DraggedBlock extends CreeperGadget implements Trailed {
         this.setDeltaMovement(motion);
         this.setPos(this.position().add(motion));
         if (this.struck) return;
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2), CreeperCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2), other -> CreeperCombat.canHarm(mob, other))) {
             this.struck = true;
             Vec3 push = ZombieCombat.flat(living.position(), mob.position(), this).scale(0.85).add(0.0, 0.25, 0.0);
             CreeperCombat.hit(mob, level.damageSources().mobProjectile(this, mob), living, ReworkConfig.DEATH_DRAG.damage(1.0), push);

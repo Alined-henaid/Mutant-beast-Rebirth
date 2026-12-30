@@ -2,9 +2,6 @@ package com.mutantrework.coop;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import java.util.WeakHashMap;
-import java.util.Map;
-import java.lang.ref.WeakReference;
 import com.mutantrework.MutantRework;
 import com.mutantrework.ReworkConfig;
 import com.mutantrework.creeper.CreeperDeath;
@@ -30,7 +27,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import org.jetbrains.annotations.Nullable;
@@ -41,14 +37,11 @@ import java.util.List;
 /**
  * Los ataques de un mutante solo son para los jugadores: ni a los demas mutantes ni a ningun otro mob les hacen dano,
  * empujon o efectos, y tampoco los eligen como objetivo. Se salvan de la regla la explosion con la que muere el creeper,
- * el mob que otro mod o un comando le ponga a un mutante como objetivo y el Warden o Wither que les pegue ({@link Feud}).
+ * y las peleas de {@link Feud}: jefes y defensores que les peguen, y las que fuerce otro mod.
  */
 @EventBusSubscriber(modid = MutantRework.MOD_ID)
 public final class Truce {
     private static final String SUMMONED = "mutantrework:summoned";
-
-    /** Mobs puestos a la fuerza como objetivo, y a que mutante. Solo hilo del servidor. */
-    private static final Map<Entity, WeakReference<Mob>> FORCED = new WeakHashMap<>();
 
     private Truce() {
     }
@@ -76,28 +69,20 @@ public final class Truce {
         return zombie.getPersistentData().getBoolean(SUMMONED);
     }
 
-    /** Los ataques de un mutante no lo tocan. */
-    public static boolean spares(@Nullable Entity target) {
-        return isBystander(target) && !isForced(target) || isFriend(target);
+    /** Los ataques de {@code attacker} no lo tocan. Con el atacante nulo vale la regla general, sin peleas entre mutantes. */
+    public static boolean spares(@Nullable Entity attacker, @Nullable Entity target) {
+        return (isBystander(target) || isFriend(target)) && !Feud.fights(attacker, target);
     }
 
     /** Mob que no tiene nada que ver en la pelea. */
     private static boolean isBystander(@Nullable Entity target) {
-        return target instanceof Mob && !isMutant(target) && ReworkConfig.SPARE_MOBS.get() && !Feud.isRival(target);
-    }
-
-    /** Un mutante lo tiene de objetivo, y como ellos no eligen mobs, se lo puso otro. */
-    private static boolean isForced(Entity target) {
-        if (target.level().isClientSide() || FORCED.isEmpty()) return false;
-        WeakReference<Mob> hunter = FORCED.get(target);
-        Mob mob = hunter == null ? null : hunter.get();
-        return mob != null && mob.isAlive() && mob.getTarget() == target;
+        return target instanceof Mob && !isMutant(target) && ReworkConfig.SPARE_MOBS.get() && !Feud.isEngaged(target);
     }
 
     /** Un mutante busca objetivo por su cuenta: ese mob no le sirve. */
     public static boolean ignores(@Nullable LivingEntity hunter, LivingEntity target) {
-        return target instanceof Mob && isHostile(hunter) && ReworkConfig.SPARE_MOBS.get() && !isMutant(target)
-                && !isForced(target) && Feud.rival(hunter) != target;
+        return target instanceof Mob && isHostile(hunter) && (isMutant(target) ? isFriend(target) : ReworkConfig.SPARE_MOBS.get())
+                && Feud.rival(hunter) != target;
     }
 
     /** Del mismo bando que los mutantes. */
@@ -108,9 +93,9 @@ public final class Truce {
     }
 
     /** Lo que queda de una busqueda del original al quitar a los mutantes. */
-    public static <T extends Entity> List<T> filter(List<T> found) {
+    public static <T extends Entity> List<T> filter(@Nullable Entity attacker, List<T> found) {
         List<T> left = new ArrayList<>(found);
-        left.removeIf(Truce::spares);
+        left.removeIf(entity -> spares(attacker, entity));
         return left;
     }
 
@@ -122,7 +107,7 @@ public final class Truce {
     static void onDamage(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         Entity attacker = source.getEntity();
-        if (attacker == event.getEntity() || !isHostile(attacker) || !spares(event.getEntity())) return;
+        if (attacker == event.getEntity() || !isHostile(attacker) || !spares(attacker, event.getEntity())) return;
         if (source.is(DamageTypeTags.IS_EXPLOSION) && isFinalBlast(source.getDirectEntity())) return;
         event.setCanceled(true);
     }
@@ -132,25 +117,14 @@ public final class Truce {
     static void onExplosion(ExplosionEvent.Detonate event) {
         Entity direct = event.getExplosion().getDirectSourceEntity();
         if (isFinalBlast(direct)) return;
-        if (isHostile(direct) || isHostile(event.getExplosion().getIndirectSourceEntity())) event.getAffectedEntities().removeIf(Truce::spares);
+        Entity source = event.getExplosion().getIndirectSourceEntity();
+        if (isHostile(direct) || isHostile(source)) event.getAffectedEntities().removeIf(entity -> spares(source == null ? direct : source, entity));
     }
 
     /** Los proyectiles atraviesan a los demas mutantes, y el portal del enderman no los devuelve. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     static void onImpact(ProjectileImpactEvent event) {
-        if (event.getRayTraceResult() instanceof EntityHitResult hit && isHostile(event.getProjectile().getOwner()) && spares(HoverPart.whole(hit.getEntity()))) {
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    static void onTarget(LivingChangeTargetEvent event) {
-        LivingEntity target = event.getNewAboutToBeSetTarget();
-        if (target == null || !isHostile(event.getEntity()) || !spares(target)) return;
-        // Sus propias busquedas ya descartan a los mobs: si llega uno hasta aqui, se lo ha puesto otro mod
-        if (isBystander(target) && !isFriend(target) && isMutant(event.getEntity()) && event.getEntity() instanceof Mob mob) {
-            FORCED.put(target, new WeakReference<>(mob));
-        } else {
+        if (event.getRayTraceResult() instanceof EntityHitResult hit && isHostile(event.getProjectile().getOwner()) && spares(event.getProjectile().getOwner(), HoverPart.whole(hit.getEntity()))) {
             event.setCanceled(true);
         }
     }

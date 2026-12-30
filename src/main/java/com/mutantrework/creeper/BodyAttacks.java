@@ -71,7 +71,7 @@ final class BodyAttacks {
             double reach = piston ? PISTON_REACH : REACH;
             Vec3 pos = this.mob.position();
             for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(reach, 1.0, reach),
-                    CreeperCombat::canHarm)) {
+                    other -> CreeperCombat.canHarm(this.mob, other))) {
                 Vec3 way = living.position().subtract(pos);
                 double distance = Math.sqrt(way.horizontalDistanceSqr());
                 if (distance - living.getBbWidth() * 0.5 > reach || !this.mob.hasLineOfSight(living)) continue;

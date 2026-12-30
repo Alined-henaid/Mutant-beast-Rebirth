@@ -74,7 +74,7 @@ final class GrabAttacks {
             to = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.mob)).getLocation();
             LivingEntity struck = null;
             double best = Double.MAX_VALUE;
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1.0), EndermanCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1.0), other -> EndermanCombat.canHarm(this.mob, other))) {
                 Optional<Vec3> point = living.getBoundingBox().inflate(0.35).clip(from, to);
                 if (point.isEmpty() || point.get().distanceToSqr(from) >= best) continue;
                 best = point.get().distanceToSqr(from);

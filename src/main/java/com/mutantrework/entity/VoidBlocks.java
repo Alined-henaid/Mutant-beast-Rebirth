@@ -86,7 +86,7 @@ public class VoidBlocks extends EndermanGadget implements Trailed {
 
     private void crash(ServerLevel level, MutantEnderman mob) {
         this.setPos(this.land);
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.land, this.land).inflate(RADIUS + 0.3, 2.0, RADIUS + 0.3), EndermanCombat::canHarm)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.land, this.land).inflate(RADIUS + 0.3, 2.0, RADIUS + 0.3), other -> EndermanCombat.canHarm(mob, other))) {
             if (Math.sqrt(living.distanceToSqr(this.land.x, living.getY(), this.land.z)) > RADIUS + living.getBbWidth() * 0.5) continue;
             EndermanCombat.hit(mob, living, ReworkConfig.STOLEN_BLOCKS.damage(1.0),
                     ZombieCombat.flat(this.land, living.position(), mob).scale(0.5).add(0.0, 0.3, 0.0));

@@ -72,7 +72,7 @@ public class RollingTnt extends CreeperGadget {
         // Contra una esquina resbalaria de lado: cuenta como choque
         boolean blocked = moved.x * this.dir.x + moved.z * this.dir.z < SPEED * 0.4;
         this.setDeltaMovement(motion.x, this.onGround() ? 0.0 : motion.y, motion.z);
-        boolean touched = !level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.15), CreeperCombat::canHarm).isEmpty();
+        boolean touched = !level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.15), other -> CreeperCombat.canHarm(mob, other)).isEmpty();
         boolean ended = blocked && this.stateTicks > 2 || this.stateTicks > LIFE;
         if (!touched && this.hops > 0 && (ended || this.stateTicks % 5 == 0 && this.isPast(mob)) && this.hop(level, mob)) return;
         if (ended || touched) {
@@ -96,7 +96,7 @@ public class RollingTnt extends CreeperGadget {
     private boolean hop(ServerLevel level, MutantCreeper mob) {
         CreeperBrain brain = ReworkedCreeper.of(mob).mutantrework$brain();
         LivingEntity target = mob.getTarget();
-        if (!ReworkConfig.TNT_PORTALS.get() || brain == null || brain.allies.enderman() == null || !CreeperCombat.canHarm(target)) return false;
+        if (!ReworkConfig.TNT_PORTALS.get() || brain == null || brain.allies.enderman() == null || !CreeperCombat.canHarm(mob, target)) return false;
         Vec3 exit = EndermanCombat.room(level, this, target.position(), 8.0, 12.0, this.random.nextFloat() * 360.0F);
         if (exit == null) return false;
         this.hops--;

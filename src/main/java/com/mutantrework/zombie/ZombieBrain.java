@@ -123,7 +123,7 @@ public final class ZombieBrain {
     }
 
     private boolean isValid(LivingEntity entity) {
-        return ZombieCombat.canHarm(entity) && entity.level() == this.mob.level()
+        return ZombieCombat.canHarm(this.mob, entity) && entity.level() == this.mob.level()
                 && this.mob.distanceToSqr(entity) < CHASE_RANGE * CHASE_RANGE;
     }
 

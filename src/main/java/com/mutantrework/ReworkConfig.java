@@ -414,11 +414,11 @@ public final class ReworkConfig {
 
     public static final ModConfigSpec.BooleanValue TRUCE = BUILDER
             .comment("Los ataques de un mutante no afectan a otros mutantes, en ninguna etapa.",
-                    "La unica excepcion es la explosion del creeper al morir.")
+                    "Dos excepciones: la explosion del creeper al morir y las peleas que fuerce otro mod.")
             .define("truce", true);
     public static final ModConfigSpec.BooleanValue SPARE_MOBS = BUILDER
-            .comment("Los ataques de los mutantes no tocan a ningun otro mob, ni los eligen como objetivo. Dos excepciones:",
-                    "la explosion con la que muere el creeper y el mob que otro mod les ponga como objetivo.")
+            .comment("Los ataques de los mutantes no tocan a ningun otro mob, ni los eligen como objetivo. Excepciones: la explosion con la",
+                    "que muere el creeper y los mobs con los que esten peleando (bossFeud, defenderFeud y forcedFights).")
             .define("spareMobs", true);
     public static final ModConfigSpec.BooleanValue BOSS_FEUD = BUILDER
             .comment("Si el Warden o el Wither le pega a un mutante, va a por el hasta que muera o se aleje, y despues vuelve a por el jugador.",
@@ -427,6 +427,16 @@ public final class ReworkConfig {
     public static final ModConfigSpec.BooleanValue BOSS_FEUD_HELP = BUILDER
             .comment("En esa pelea entran tambien todos los mutantes a 48 bloques, y se ayudan como contra un jugador.")
             .define("bossFeudHelp", true);
+    public static final ModConfigSpec.BooleanValue DEFENDER_FEUD = BUILDER
+            .comment("Lo mismo con los que defienden aldeas o jugadores: golems de hierro y de nieve (mutantes o no), lobos, zorros y todo lo que",
+                    "tenga dueno. Solo responde el mutante golpeado. La lista se amplia con la etiqueta mutantrework:defenders.")
+            .define("defenderFeud", true);
+    public static final ModConfigSpec.BooleanValue BOUNCE_MOBS = BUILDER
+            .comment("Los ataques, empujones y efectos de los demas mobs rebotan en los mutantes.")
+            .define("bounceMobs", true);
+    public static final ModConfigSpec.BooleanValue FORCED_FIGHTS = BUILDER
+            .comment("Si otro mod (una varita de pelea, por ejemplo) enfrenta a un mutante con otro mutante o con cualquier mob, pelean y se danan.")
+            .define("forcedFights", true);
     public static final ModConfigSpec.BooleanValue ENDLESS_CHASE = BUILDER
             .comment("Un mutante que ha marcado a un jugador no lo pierde por la distancia ni por el tiempo: solo lo olvida si ese jugador muere.")
             .define("endlessChase", true);

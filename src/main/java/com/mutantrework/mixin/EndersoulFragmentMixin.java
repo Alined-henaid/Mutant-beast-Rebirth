@@ -14,6 +14,6 @@ import java.util.List;
 abstract class EndersoulFragmentMixin {
     @ModifyExpressionValue(method = "explode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"))
     private List<Entity> mutantrework$spareMutants(List<Entity> found) {
-        return Truce.isHostile((Entity) (Object) this) ? Truce.filter(found) : found;
+        return Truce.isHostile((Entity) (Object) this) ? Truce.filter((Entity) (Object) this, found) : found;
     }
 }

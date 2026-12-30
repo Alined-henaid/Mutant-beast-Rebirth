@@ -36,7 +36,7 @@ public class CreeperAttackGoal extends Goal {
     public boolean canUse() {
         if (!this.mob.onGround() && !this.mob.isInWater()) return false;
         LivingEntity target = this.mob.getTarget();
-        if (target != null && !CreeperCombat.canHarm(target)) target = null;
+        if (target != null && !CreeperCombat.canHarm(this.mob, target)) target = null;
         this.chosen = target;
         if (this.attacks.getFirst().weight(target, 0.0, true) > 0) {
             this.attack = this.attacks.getFirst();

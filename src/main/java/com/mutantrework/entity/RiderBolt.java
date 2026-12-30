@@ -175,7 +175,7 @@ public class RiderBolt extends Projectile implements Trailed {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target != this.getOwner() && PigCombat.canHarm(target);
+        return target != this.getOwner() && PigCombat.canHarm(this.getOwner(), target);
     }
 
     private void strike(ServerLevel level, SpiderPig mob, LivingEntity living) {

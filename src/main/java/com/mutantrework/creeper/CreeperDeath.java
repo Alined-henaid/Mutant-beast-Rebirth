@@ -53,7 +53,7 @@ public final class CreeperDeath {
         double radius = (mob.isCharged() ? 12.0 : 8.0) * (Stage.isStart(mob) ? 1.5 : 3.0);
         double scale = mob.deathTime / (double) TICKS * 0.09;
         for (Entity entity : mob.level().getEntities(mob, mob.getBoundingBox().inflate(radius), EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (entity.noPhysics || entity instanceof MutantCreeper || Truce.spares(entity)) continue;
+            if (entity.noPhysics || entity instanceof MutantCreeper || Truce.spares(mob, entity)) continue;
             Vec3 way = mob.position().subtract(entity.position());
             double distance = way.length();
             if (distance > 1.0E-4) entity.setDeltaMovement(entity.getDeltaMovement().add(way.scale(scale / distance)));

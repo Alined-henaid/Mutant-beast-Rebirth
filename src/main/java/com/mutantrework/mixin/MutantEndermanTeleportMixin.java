@@ -16,6 +16,6 @@ import java.util.List;
 abstract class MutantEndermanTeleportMixin {
     @ModifyExpressionValue(method = "teleportAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"))
     private static List<Entity> mutantrework$spareMutants(List<Entity> found, @Local(argsOnly = true) LivingEntity attacker) {
-        return Truce.isHostile(attacker) ? Truce.filter(found) : found;
+        return Truce.isHostile(attacker) ? Truce.filter(attacker, found) : found;
     }
 }

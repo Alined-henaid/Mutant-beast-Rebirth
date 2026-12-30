@@ -65,7 +65,7 @@ public final class EndermanBrain {
 
     private void watch() {
         LivingEntity target = this.mob.getTarget();
-        if (!EndermanCombat.canHarm(target)) {
+        if (!EndermanCombat.canHarm(this.mob, target)) {
             this.fleeTicks = this.hiddenTicks = 0;
             return;
         }

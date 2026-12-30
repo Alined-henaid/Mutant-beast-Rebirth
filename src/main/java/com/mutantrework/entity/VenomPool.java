@@ -23,8 +23,12 @@ public class VenomPool extends Entity {
         this.noPhysics = true;
     }
 
+    @org.jetbrains.annotations.Nullable
+    private SpiderPig owner;
+
     public VenomPool(SpiderPig mob, Vec3 pos) {
         this(ModEntities.VENOM_POOL.get(), mob.level());
+        this.owner = mob;
         this.setPos(pos);
     }
 
@@ -36,7 +40,7 @@ public class VenomPool extends Entity {
         if (this.tickCount > LIFE) {
             this.discard();
         } else if (this.tickCount % 5 == 0) {
-            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(RADIUS, 0.4, RADIUS), PigCombat::canHarm)) {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(RADIUS, 0.4, RADIUS), other -> PigCombat.canHarm(this.owner, other))) {
                 double dx = living.getX() - this.getX();
                 double dz = living.getZ() - this.getZ();
                 if (living.onGround() && dx * dx + dz * dz < RADIUS * RADIUS) PigCombat.wound(living);
