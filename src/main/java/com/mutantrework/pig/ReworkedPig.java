@@ -16,10 +16,6 @@ public interface ReworkedPig {
     int WEAK = 2;
     /** Huye hasta desaparecer. */
     int SCARED = 4;
-    /** Ya recibio la pocion de curacion. */
-    int CURED = 8;
-    /** Ya comio la chuleta. */
-    int FED = 16;
     /** Cuelga de una cuerda de seda. */
     int HANGING = 32;
     /** Nacio en la etapa End: mas rapido y con piezas de acero. */

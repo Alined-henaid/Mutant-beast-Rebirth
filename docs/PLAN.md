@@ -79,7 +79,9 @@ Diseño del mismo txt (sección 3 y mecánicas 4.1 a 4.3 del esqueleto). Código
 - [x] 11 ataques de jinete, 5 de cerdo y cacería de los tres juntos
 - [x] Baliza, bengala y llegada del esqueleto mutante con rugido (uno por pelea)
 - [x] Ballesta con arpón: botín del esqueleto; arranca al jinete si al cerdo le queda poca vida
-- [x] Cerdo agotado: curar, dar de comer y ensillar para domarlo
+- [x] Cerdo sin jinete o salvaje: una chuleta cruda o un ojo de araña lo doma, y al domado le cura 5 corazones (`pigFeed`). La silla solo hace falta para montar
+- [x] Shift y clic derecho de su dueño: se queda quieto, también en pared y techo, sin seguir ni atacar (`pigStay`, `StayGoal`). Otra vez, o al montarlo, se suelta
+- [ ] Probar en juego las dos anteriores (las prueba el usuario)
 - [x] Probado en "owo" con shaders
 - [ ] Probar: aparición natural, de noche, susto a distancia, dos jugadores, datos guardados, teclas reales al montar y equilibrio
 

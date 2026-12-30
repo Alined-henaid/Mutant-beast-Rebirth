@@ -15,28 +15,27 @@ import fuzs.mutantmonsters.init.ModEntityTypes;
 import fuzs.mutantmonsters.world.entity.mutant.MutantSkeleton;
 import fuzs.mutantmonsters.world.entity.mutant.SpiderPig;
 import net.minecraft.commands.Commands;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -71,60 +70,84 @@ public final class PigEvents {
         if (brain != null) brain.onHurt(level, event.getSource());
     }
 
-    /** Debil no le interesa a nadie, y el tampoco ataca. */
+    /** Debil no le interesa a nadie, y el tampoco ataca. Quieto por orden de su dueno tampoco. */
     @SubscribeEvent
     static void onTarget(LivingChangeTargetEvent event) {
-        if (isWeak(event.getNewAboutToBeSetTarget()) || isWeak(event.getEntity()) && event.getNewAboutToBeSetTarget() != null) event.setCanceled(true);
+        boolean idle = isWeak(event.getEntity()) || event.getEntity() instanceof SpiderPig pig && pig.isInSittingPose();
+        if (isWeak(event.getNewAboutToBeSetTarget()) || idle && event.getNewAboutToBeSetTarget() != null) event.setCanceled(true);
     }
 
     private static boolean isWeak(Entity entity) {
         return entity instanceof SpiderPig pig && !pig.isTame() && ReworkedPig.of(pig).mutantrework$has(ReworkedPig.WEAK);
     }
 
-    // --- Domesticar: pocion, chuleta y silla ---
-
-    @SubscribeEvent
-    static void onPotion(ProjectileImpactEvent event) {
-        if (!(event.getProjectile() instanceof ThrownPotion potion) || !(potion.level() instanceof ServerLevel level)) return;
-        PotionContents contents = potion.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-        boolean heals = false;
-        for (var effect : contents.getAllEffects()) heals |= effect.is(MobEffects.HEAL);
-        if (!heals) return;
-        for (SpiderPig pig : level.getEntitiesOfClass(SpiderPig.class, new AABB(event.getRayTraceResult().getLocation(),
-                event.getRayTraceResult().getLocation()).inflate(4.0, 2.0, 4.0), PigEvents::isWeak)) {
-            if (ReworkedPig.of(pig).mutantrework$has(ReworkedPig.CURED)) continue;
-            ReworkedPig.of(pig).mutantrework$set(ReworkedPig.CURED, true);
-            Vfx.send(level, VfxType.SPIRAL, pig.position(), Vec3.ZERO, 1.3F, 0xFF7FB0, 30, pig);
-        }
-    }
+    // --- Clic derecho: orden, comida y armadura ---
 
     @SubscribeEvent
     static void onInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!isWeak(event.getTarget())) return;
-        SpiderPig pig = (SpiderPig) event.getTarget();
-        ReworkedPig state = ReworkedPig.of(pig);
-        ItemStack stack = event.getItemStack();
-        boolean feeds = stack.is(Items.PORKCHOP) && state.mutantrework$has(ReworkedPig.CURED) && !state.mutantrework$has(ReworkedPig.FED);
-        boolean saddles = stack.is(Items.SADDLE) && state.mutantrework$has(ReworkedPig.FED);
+        if (!(event.getTarget() instanceof SpiderPig pig) || !pig.isAlive()) return;
+        boolean done = order(pig, event.getEntity()) || feed(pig, event.getEntity(), event.getItemStack())
+                || dress(pig, event.getEntity(), event.getItemStack(), event.getHand());
         // Nada mas funciona con el mientras esta debil
+        if (!done && !isWeak(pig)) return;
         event.setCanceled(true);
-        event.setCancellationResult(feeds || saddles ? InteractionResult.sidedSuccess(pig.level().isClientSide()) : InteractionResult.PASS);
-        if (!(pig.level() instanceof ServerLevel level) || !feeds && !saddles) return;
-        Player player = event.getEntity();
-        stack.consume(1, player);
-        if (feeds) {
-            state.mutantrework$set(ReworkedPig.FED, true);
-            pig.heal(10.0F);
-            pig.playSound(SoundEvents.GENERIC_EAT, 1.0F, 0.9F);
-            Vfx.send(level, VfxType.HEARTS, pig.position().add(0.0, 1.4, 0.0), Vec3.ZERO, 0.9F, 0xFF5A78, 30, pig);
-            return;
+        event.setCancellationResult(done ? InteractionResult.sidedSuccess(pig.level().isClientSide()) : InteractionResult.PASS);
+    }
+
+    /** Agachado, lleve lo que lleve en la mano, su dueno lo deja quieto o lo suelta. */
+    private static boolean order(SpiderPig pig, Player player) {
+        boolean staying = pig.isInSittingPose();
+        // Con la opcion apagada, al que ya estaba quieto aun se le puede soltar
+        if (!player.isSecondaryUseActive() || !pig.isOwnedBy(player) || pig.isVehicle() || !staying && !ReworkConfig.PIG_STAY.get()) return false;
+        if (pig.level().isClientSide()) return true;
+        stay(pig, !staying);
+        player.displayClientMessage(Component.translatable(staying ? "mutantrework.pig.follow" : "mutantrework.pig.stay"), true);
+        return true;
+    }
+
+    private static void stay(SpiderPig pig, boolean on) {
+        pig.setOrderedToSit(on);
+        pig.setInSittingPose(on);
+        if (on) {
+            pig.getNavigation().stop();
+            pig.stopBeingAngry();
+        } else if (!pig.isVehicle()) {
+            // En una pared no puede seguir a nadie
+            PigCrawler.drop(pig);
         }
-        state.mutantrework$setRole(RiderRole.NONE);
-        for (int flag : new int[]{ReworkedPig.WEAK, ReworkedPig.CURED, ReworkedPig.FED}) state.mutantrework$set(flag, false);
-        pig.tame(player);
-        pig.equipSaddle(new ItemStack(Items.SADDLE), player.getSoundSource());
-        pig.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.4F, 0.8F);
-        Vfx.send(level, VfxType.HEARTS, pig.position().add(0.0, 1.4, 0.0), Vec3.ZERO, 1.2F, 0xF4F4F0, 24, pig);
+    }
+
+    /** Al montarlo se suelta. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void onMount(EntityMountEvent event) {
+        if (!event.isMounting() || event.getLevel().isClientSide() || !(event.getEntityMounting() instanceof Player)) return;
+        if (!(event.getEntityBeingMounted() instanceof SpiderPig pig) || !pig.isInSittingPose()) return;
+        pig.setOrderedToSit(false);
+        pig.setInSittingPose(false);
+    }
+
+    /** Chuleta cruda u ojo de arana: doma al salvaje y al que se quedo sin jinete, y cura al de su dueno. */
+    private static boolean feed(SpiderPig pig, Player player, ItemStack stack) {
+        if (!ReworkConfig.PIG_FEED.get() || !stack.is(Items.PORKCHOP) && !stack.is(Items.SPIDER_EYE)) return false;
+        ReworkedPig state = ReworkedPig.of(pig);
+        boolean heals = pig.isOwnedBy(player) && pig.getHealth() < pig.getMaxHealth();
+        boolean tames = !pig.isTame() && !state.mutantrework$has(ReworkedPig.SCARED)
+                && (state.mutantrework$role() == RiderRole.NONE || state.mutantrework$has(ReworkedPig.WEAK));
+        if (!heals && !tames) return false;
+        if (!(pig.level() instanceof ServerLevel level)) return true;
+        if (tames && EventHooks.onAnimalTame(pig, player)) return true;
+        stack.consume(1, player);
+        if (tames) {
+            state.mutantrework$setRole(RiderRole.NONE);
+            state.mutantrework$set(ReworkedPig.WEAK, false);
+            pig.stopBeingAngry();
+            pig.getNavigation().stop();
+            pig.tame(player);
+        }
+        pig.heal(10.0F);
+        pig.playSound(SoundEvents.GENERIC_EAT, 1.0F, 0.9F);
+        Vfx.send(level, VfxType.HEARTS, pig.position().add(0.0, 1.4, 0.0), Vec3.ZERO, tames ? 1.2F : 0.9F, 0xFF5A78, 30, pig);
+        return true;
     }
 
     // --- Armadura del domado ---
@@ -134,28 +157,24 @@ public final class PigEvents {
     }
 
     /** Se la pone su dueno, y se la quita con tijeras como la del lobo. */
-    @SubscribeEvent
-    static void onArmor(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof SpiderPig pig) || !pig.isAlive() || !pig.isOwnedBy(event.getEntity())) return;
-        ItemStack stack = event.getItemStack();
+    private static boolean dress(SpiderPig pig, Player player, ItemStack stack, InteractionHand hand) {
+        if (!pig.isOwnedBy(player)) return false;
         boolean wears = stack.is(PigRegistry.PIG_ARMOR.get()) && !pig.isBaby() && pig.getBodyArmorItem().isEmpty();
         boolean shears = stack.canPerformAction(ItemAbilities.SHEARS_REMOVE_ARMOR) && isArmored(pig);
-        if (!wears && !shears) return;
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.sidedSuccess(pig.level().isClientSide()));
-        if (!(pig.level() instanceof ServerLevel level)) return;
-        Player player = event.getEntity();
+        if (!wears && !shears) return false;
+        if (!(pig.level() instanceof ServerLevel level)) return true;
         if (wears) {
             pig.setBodyArmorItem(stack.consumeAndReturn(1, player));
             pig.playSound(SoundEvents.ARMOR_EQUIP_NETHERITE.value(), 1.4F, 0.8F);
             Vfx.send(level, VfxType.SPIRAL, pig.position(), Vec3.ZERO, 1.3F, 0xC4D0DA, 24, pig);
-            return;
+            return true;
         }
-        stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
+        stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         pig.playSound(SoundEvents.ARMOR_UNEQUIP_WOLF, 1.2F, 0.8F);
         ItemStack armor = pig.getBodyArmorItem();
         pig.setBodyArmorItem(ItemStack.EMPTY);
         pig.spawnAtLocation(armor, 0.5F);
+        return true;
     }
 
     // --- Botin ---

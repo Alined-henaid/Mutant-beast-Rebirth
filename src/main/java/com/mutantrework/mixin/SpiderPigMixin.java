@@ -8,6 +8,7 @@ import com.mutantrework.pig.PigBrain;
 import com.mutantrework.pig.PigCrawler;
 import com.mutantrework.pig.ReworkedPig;
 import com.mutantrework.pig.RiderRole;
+import com.mutantrework.pig.StayGoal;
 import com.mutantrework.pig.SurfacePayload;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -104,22 +105,27 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
         builder.define(mutantrework$SURFACE, Direction.DOWN);
     }
 
+    @Inject(method = "registerGoals", at = @At("TAIL"))
+    private void mutantrework$addGoals(CallbackInfo ci) {
+        this.goalSelector.addGoal(0, new StayGoal((SpiderPig) (Object) this));
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void mutantrework$save(CompoundTag tag, CallbackInfo ci) {
         if (this.mutantrework$pack != null) tag.putUUID("mutantrework:pack", this.mutantrework$pack);
+        tag.putByte("mutantrework:surface", (byte) this.mutantrework$surface().get3DDataValue());
         if (this.mutantrework$role() == RiderRole.NONE) return;
         tag.putByte("mutantrework:role", (byte) this.mutantrework$role().ordinal());
         tag.putInt("mutantrework:flags", this.entityData.get(mutantrework$FLAGS));
-        tag.putByte("mutantrework:surface", (byte) this.mutantrework$surface().get3DDataValue());
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void mutantrework$load(CompoundTag tag, CallbackInfo ci) {
         if (tag.hasUUID("mutantrework:pack")) this.mutantrework$pack = tag.getUUID("mutantrework:pack");
+        this.entityData.set(mutantrework$SURFACE, Direction.from3DDataValue(tag.getByte("mutantrework:surface")));
         if (!tag.contains("mutantrework:role")) return;
         this.entityData.set(mutantrework$ROLE, tag.getByte("mutantrework:role"));
         this.entityData.set(mutantrework$FLAGS, tag.getInt("mutantrework:flags"));
-        this.entityData.set(mutantrework$SURFACE, Direction.from3DDataValue(tag.getByte("mutantrework:surface")));
         if (!this.mutantrework$has(ReworkedPig.WEAK)) this.mutantrework$hunterGoals();
     }
 
@@ -224,6 +230,8 @@ abstract class SpiderPigMixin extends TamableAnimal implements ReworkedPig {
 
     @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
     private boolean mutantrework$moveWithHunter(boolean original) {
+        // Seguir a sus padres no lo frena StayGoal. En el agua si se mueve, para flotar
+        if (this.isBaby() && this.isInSittingPose() && !this.isInWater()) return true;
         return this.mutantrework$hunter() != null ? this.isDeadOrDying() : original;
     }
 

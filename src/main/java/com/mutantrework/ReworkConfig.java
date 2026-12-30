@@ -331,6 +331,13 @@ public final class ReworkConfig {
     public static final ModConfigSpec.DoubleValue PIG_JUMP = BUILDER
             .comment("Bloques que sube el salto cargado al maximo del cerdo que montas. 0: el salto original.")
             .defineInRange("pigJump", 4.0, 0.0, 16.0);
+    public static final ModConfigSpec.BooleanValue PIG_FEED = BUILDER
+            .comment("Una chuleta cruda o un ojo de arana doma al cerdo arana sin jinete, y al domado le cura 5 corazones.",
+                    "Apagado: solo como en el original, y a los cazadores no se les puede domar.")
+            .define("pigFeed", true);
+    public static final ModConfigSpec.BooleanValue PIG_STAY = BUILDER
+            .comment("Agachado y con clic derecho, su dueno deja quieto al cerdo arana o lo suelta. Montarlo tambien lo suelta.")
+            .define("pigStay", true);
     public static final ModConfigSpec.IntValue PIG_BEACON_TICKS = BUILDER
             .comment("Ticks que tarda la baliza en lanzar la bengala.")
             .defineInRange("pigBeaconTicks", 200, 20, 12000);

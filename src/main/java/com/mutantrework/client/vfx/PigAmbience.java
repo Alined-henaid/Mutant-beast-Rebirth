@@ -89,7 +89,7 @@ public final class PigAmbience {
             if (pig.tickCount % 26 == 0) {
                 for (int i = 0; i < 3; i++) VfxManager.smoke(snout.add(0.0, -0.4, 0.0), look.x * 0.05 + random.nextGaussian() * 0.015, 0.01, look.z * 0.05 + random.nextGaussian() * 0.015, Vfx.DUST, 0.45F, 18);
             }
-            if (!state.mutantrework$has(ReworkedPig.CURED) && pig.tickCount % 14 == 0) VfxManager.glow(pig.position().add(0.0, 0.8, 0.0), Vec3.ZERO, 0xFF7FB0, 1.5F, 20);
+            if (pig.tickCount % 14 == 0) VfxManager.glow(pig.position().add(0.0, 0.8, 0.0), Vec3.ZERO, 0xFF7FB0, 1.5F, 20);
             return;
         }
         PigAction action = state.mutantrework$action();
