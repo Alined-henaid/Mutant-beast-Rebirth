@@ -6,7 +6,9 @@ Complemento para [Mutant Monsters](https://modrinth.com/mod/mutant-monsters) (Ne
 
 > **🤖 Este mod está hecho enteramente con vibecoding:** el código lo escribió una IA siguiendo indicaciones. **El control de calidad de la jugabilidad lo hicieron personas reales**, jugándolo.
 
-**Estado:** versión 0.1.0, jugable y bastante pulida. Se queda así hasta la próxima actualización.
+**[Descargar la última versión](https://github.com/Alined-henaid/Mutant-beast-Rebirth/releases/latest)**
+
+**Estado:** versión 0.2.0, jugable y bastante pulida. Se queda así hasta la próxima actualización.
 
 ## Requisitos
 - Minecraft 1.21.1 con NeoForge
