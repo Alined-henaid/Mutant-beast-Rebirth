@@ -38,6 +38,8 @@ public class CallBeacon extends Entity {
 
     @Nullable
     private UUID pack;
+    /** La puso un jugador: no es de ninguna pelea. */
+    private boolean placed;
     /** Ticks desde que la rompieron. */
     public int broken;
     /** Ticks que le quedan de temblor por un golpe. */
@@ -54,6 +56,12 @@ public class CallBeacon extends Entity {
         this.setPos(pos);
         this.setDeltaMovement(level.random.nextGaussian() * 0.08, 0.25, level.random.nextGaussian() * 0.08);
         this.pack = ReworkedPig.of(pig).mutantrework$pack();
+    }
+
+    public CallBeacon(ServerLevel level, Vec3 pos) {
+        this(ModEntities.CALL_BEACON.get(), level);
+        this.setPos(pos);
+        this.placed = true;
     }
 
     /** Luces encendidas, de 0 a 10. */
@@ -90,7 +98,7 @@ public class CallBeacon extends Entity {
             this.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 1.6F, 0.7F + lit * 0.09F);
         }
         if (this.tickCount < total) return;
-        level.addFreshEntity(new Flare(level, this.position().add(0.0, 1.0, 0.0), this.pack));
+        level.addFreshEntity(new Flare(level, this.position().add(0.0, 1.0, 0.0), this.pack, this.placed));
         Vfx.send(level, VfxType.MUZZLE, this.position().add(0.0, 1.0, 0.0), new Vec3(0.0, 1.0, 0.0), 1.0F, Vfx.REDSTONE, 1, null);
         this.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 3.0F, 0.7F);
         this.entityData.set(LIFE, 0.0F);

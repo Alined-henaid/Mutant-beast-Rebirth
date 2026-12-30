@@ -31,13 +31,14 @@ import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 
 /**
- * Hacha del zombie, ballesta con arpon, huevo mecanizado y armadura del cerdo con el mismo modelo que llevan los mobs. Aqui se centran en
+ * Hacha del zombie, ballesta con arpon, huevo mecanizado, baliza y armadura del cerdo con el mismo modelo que llevan los mobs. Aqui se centran en
  * la casilla; el giro y el tamano de cada vista estan en el {@code display} de sus json.
  */
 public final class GearItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final float AXE_SCALE = 0.4F;
     private static final float CROSSBOW_SCALE = 0.38F;
     private static final float PIG_SCALE = 0.62F;
+    private static final float BEACON_SCALE = 0.8F;
     /** Como en un icono: el mango sube hacia la derecha y el filo mira abajo a la derecha. */
     private static final Quaternionf AXE_TURN = diagonal();
 
@@ -46,6 +47,7 @@ public final class GearItemRenderer extends BlockEntityWithoutLevelRenderer {
     private final ModelPart harpoon;
     private final ModelPart egg;
     private final ModelPart pigArmor;
+    private final ModelPart beacon;
 
     private GearItemRenderer(Minecraft game) {
         super(game.getBlockEntityRenderDispatcher(), game.getEntityModels());
@@ -55,10 +57,11 @@ public final class GearItemRenderer extends BlockEntityWithoutLevelRenderer {
         this.harpoon = game.getEntityModels().bakeLayer(HunterModels.HARPOON.layer);
         this.egg = game.getEntityModels().bakeLayer(GolemModels.EGG.layer);
         this.pigArmor = PigGearLayer.forItem(game.getEntityModels());
+        this.beacon = game.getEntityModels().bakeLayer(PigModels.BEACON.layer);
     }
 
     public static void register(RegisterClientExtensionsEvent event) {
-        event.registerItem(new Extensions(), GolemItems.ZOMBIE_AXE, GolemItems.MECHANIZED_EGG, PigRegistry.PIG_ARMOR);
+        event.registerItem(new Extensions(), GolemItems.ZOMBIE_AXE, GolemItems.MECHANIZED_EGG, PigRegistry.PIG_ARMOR, PigRegistry.CALL_BEACON);
         event.registerItem(new Extensions() {
             @Override
             public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
@@ -102,6 +105,12 @@ public final class GearItemRenderer extends BlockEntityWithoutLevelRenderer {
             // Su centro: algo por delante de la cadera
             pose.translate(0.0F, -13.0F / 16.0F, 4.0F / 16.0F);
             this.pigArmor.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PigModels.TEXTURE)), light, overlay);
+        } else if (stack.is(PigRegistry.CALL_BEACON)) {
+            pose.scale(BEACON_SCALE, BEACON_SCALE, BEACON_SCALE);
+            pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+            pose.translate(0.0F, -15.0F / 16.0F, 0.0F);
+            this.beacon.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PigModels.TEXTURE)), light, overlay);
+            this.beacon.render(pose, buffers.getBuffer(RenderType.eyes(PigModels.GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         } else {
             pose.mulPose(Axis.XP.rotationDegrees(180.0F));
             pose.translate(0.0F, 1.0F / 16.0F, 0.0F);

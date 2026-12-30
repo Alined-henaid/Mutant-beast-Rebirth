@@ -1,5 +1,8 @@
 # Cambios
 
+## 0.2.2
+- **Baliza de los cazadores:** está en la pestaña del mod y se puede colocar. Al encender sus diez luces lanza la bengala y llega el esqueleto mutante, también si estás en creativo (ahí no te ataca).
+
 ## 0.2.1
 - **Cerdo araña, quieto:** shift + clic derecho de su dueño lo deja quieto, también en paredes y techos. No sigue ni ataca. Otra vez, o al montarlo, se suelta (`pigStay`).
 - **Cerdo araña, domesticar:** basta una chuleta cruda o un ojo de araña, sin poción de curación ni silla. A los cazadores hay que quitarles antes el jinete. La silla solo hace falta para montar (`pigFeed`).

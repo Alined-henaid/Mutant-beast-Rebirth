@@ -90,7 +90,7 @@ public final class MutantEgg extends Item {
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (!event.getTabKey().location().getNamespace().equals(MutantMonsters.MOD_ID)) return;
             List<DeferredItem<? extends Item>> items = new ArrayList<>(ALL);
-            Collections.addAll(items, GolemItems.ZOMBIE_AXE, PigRegistry.HARPOON_CROSSBOW, GolemItems.MECHANIZED_EGG, PigRegistry.PIG_ARMOR);
+            Collections.addAll(items, GolemItems.ZOMBIE_AXE, PigRegistry.HARPOON_CROSSBOW, GolemItems.MECHANIZED_EGG, PigRegistry.PIG_ARMOR, PigRegistry.CALL_BEACON);
             // Detras de los huevos del original, que van antes de las pociones
             ItemStack last = new ItemStack(ModItems.SPIDER_PIG_SPAWN_EGG_ITEM.value());
             if (!event.getParentEntries().contains(last)) {

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
-/** Efecto Presa herida, ballesta con arpon y armadura del cerdo. */
+/** Efecto Presa herida, ballesta con arpon, baliza y armadura del cerdo. */
 public final class PigRegistry {
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MutantRework.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MutantRework.MOD_ID);
@@ -32,6 +32,9 @@ public final class PigRegistry {
             });
     public static final DeferredItem<HarpoonCrossbow> HARPOON_CROSSBOW = ITEMS.registerItem("harpoon_crossbow", HarpoonCrossbow::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
+
+    public static final DeferredItem<BeaconItem> CALL_BEACON = ITEMS.registerItem("call_beacon", BeaconItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
 
     /** La sueltan los jinetes del End. Va en la ranura de armadura de animal del cerdo, que ya se guarda, se ve y cae al morir. */
     public static final DeferredItem<Item> PIG_ARMOR = ITEMS.registerItem("spider_pig_armor", properties -> new Item(properties) {

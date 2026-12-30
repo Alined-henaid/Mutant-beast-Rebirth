@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -42,6 +43,8 @@ public class Flare extends Entity implements Trailed {
 
     @Nullable
     private UUID pack;
+    /** De una baliza puesta a mano: el esqueleto viene tambien ante quien esta en creativo. */
+    private boolean placed;
     private double top;
     private int stateTicks;
     private boolean ignored;
@@ -51,10 +54,11 @@ public class Flare extends Entity implements Trailed {
         this.noPhysics = true;
     }
 
-    public Flare(ServerLevel level, Vec3 pos, @Nullable UUID pack) {
+    public Flare(ServerLevel level, Vec3 pos, @Nullable UUID pack, boolean placed) {
         this(ModEntities.FLARE.get(), level);
         this.setPos(pos);
         this.pack = pack;
+        this.placed = placed;
         this.top = pos.y + HEIGHT;
     }
 
@@ -104,9 +108,10 @@ public class Flare extends Entity implements Trailed {
         if (!this.ignored && left <= MasterArrival.HAND_UP) {
             this.ignored = true;
             Player prey = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 56.0, PigCombat::canHarm);
-            if (ReworkConfig.PIG_MASTER.get() && this.pack != null && prey != null && !HuntPack.of(this.pack).hasMaster()
-                    && MasterArrival.arrive(level, this, prey)) {
-                HuntPack.of(this.pack).callMaster();
+            if (prey == null && this.placed) prey = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 56.0, EntitySelector.NO_SPECTATORS);
+            boolean free = this.placed || this.pack != null && !HuntPack.of(this.pack).hasMaster();
+            if (ReworkConfig.PIG_MASTER.get() && free && prey != null && MasterArrival.arrive(level, this, prey)) {
+                if (this.pack != null) HuntPack.of(this.pack).callMaster();
                 this.setState(State.CAUGHT);
                 return;
             }

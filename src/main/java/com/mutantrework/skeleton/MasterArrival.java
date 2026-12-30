@@ -2,6 +2,9 @@ package com.mutantrework.skeleton;
 
 import com.mutantrework.entity.Flare;
 import com.mutantrework.pig.PigEvents;
+import com.mutantrework.stage.Stage;
+import com.mutantrework.stage.Staged;
+import com.mutantrework.stage.WorldStage;
 import com.mutantrework.vfx.Vfx;
 import com.mutantrework.vfx.VfxType;
 import com.mutantrework.zombie.ZombieCombat;
@@ -49,6 +52,8 @@ public final class MasterArrival extends SkeletonAttack {
         mob.setYHeadRot(yaw);
         mob.yBodyRot = yaw;
         if (!level.noCollision(mob)) return false;
+        // En la primera etapa pelea como el original, que no sabe atrapar la bengala
+        if (WorldStage.get(level.getServer()) == Stage.START) mob.getPersistentData().putInt(Staged.TAG, Stage.NETHER.ordinal());
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null);
         SkeletonBrain brain = ReworkedSkeleton.of(mob).mutantrework$brain();
         if (brain != null) {

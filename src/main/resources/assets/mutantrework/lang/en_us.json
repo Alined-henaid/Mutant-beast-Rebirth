@@ -175,6 +175,8 @@
   "mutantrework.configuration.pigKick": "Kick",
   "mutantrework.configuration.pigMaster": "Flare calls the mutant skeleton",
   "mutantrework.configuration.pigArmorDrop": "Spider pig armor (% per End rider)",
+  "item.mutantrework.call_beacon": "Hunter Beacon",
+  "item.mutantrework.call_beacon.tip": "Place it on the ground. Once its ten lights are on, it calls the mutant skeleton.",
   "item.mutantrework.spider_pig_armor": "Spider Pig Armor",
   "item.mutantrework.spider_pig_armor.tip": "Right click your spider pig to put it on. Shears take it off.",
   "mutantrework.configuration.harpoonDrop": "Drops the harpoon crossbow",

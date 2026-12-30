@@ -175,6 +175,8 @@
   "mutantrework.configuration.pigKick": "Patada",
   "mutantrework.configuration.pigMaster": "La bengala llama al esqueleto mutante",
   "mutantrework.configuration.pigArmorDrop": "Armadura del cerdo araña (% por jinete del End)",
+  "item.mutantrework.call_beacon": "Baliza de los cazadores",
+  "item.mutantrework.call_beacon.tip": "Colócala en el suelo. Al encender sus diez luces llama al esqueleto mutante.",
   "item.mutantrework.spider_pig_armor": "Armadura de cerdo araña",
   "item.mutantrework.spider_pig_armor.tip": "Pónsela a tu cerdo araña con clic derecho. Se quita con tijeras.",
   "mutantrework.configuration.harpoonDrop": "Suelta la ballesta con arpón",

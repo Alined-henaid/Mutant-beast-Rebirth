@@ -6,7 +6,9 @@ import fuzs.mutantmonsters.world.entity.EntityAnimation;
 import fuzs.mutantmonsters.world.entity.ai.goal.AnimationGoal;
 import fuzs.mutantmonsters.world.entity.mutant.MutantSkeleton;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -16,6 +18,7 @@ public class SkeletonAttackGoal extends AnimationGoal<MutantSkeleton> {
     private final SkeletonBrain brain;
     private final List<SkeletonAttack> attacks;
     private final SkeletonAttack fetch;
+    private final SkeletonAttack arrival;
     private SkeletonAttack attack;
 
     public SkeletonAttackGoal(MutantSkeleton mob, SkeletonBrain brain) {
@@ -23,8 +26,9 @@ public class SkeletonAttackGoal extends AnimationGoal<MutantSkeleton> {
         this.brain = brain;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
         this.fetch = new CoopAttacks.Fetch(mob, brain);
+        this.arrival = new MasterArrival(mob, brain);
         this.attacks = List.of(
-                new MasterArrival(mob, brain), new ArmAttacks.Detect(mob, brain), new ArmAttacks.Reattach(mob, brain), new ArmAttacks.Throw(mob, brain),
+                this.arrival, new ArmAttacks.Detect(mob, brain), new ArmAttacks.Reattach(mob, brain), new ArmAttacks.Throw(mob, brain),
                 new CloseAttacks.Strike(mob, brain), new CloseAttacks.Net(mob, brain), new CloseAttacks.Hook(mob, brain),
                 new ShotAttacks.Heavy(mob, brain), new ShotAttacks.Explosive(mob, brain), new ShotAttacks.Barrage(mob, brain),
                 new ShotAttacks.Grenades(mob, brain), new ShotAttacks.Sculk(mob, brain), new StalkAttack(mob, brain), new ShotAttacks.OldHeavy(mob, brain),
@@ -42,7 +46,7 @@ public class SkeletonAttackGoal extends AnimationGoal<MutantSkeleton> {
     public boolean canUse() {
         LivingEntity target = this.mob.getTarget();
         if (this.brain.pause > 0 || this.mob.isAnimationPlaying() || !this.mob.onGround() && !this.mob.isInWater()) return false;
-        if (target == null || !SkeletonCombat.canHarm(target)) return this.fetchOnly();
+        if (target == null || !SkeletonCombat.canHarm(target)) return this.arriveOnly() || this.fetchOnly();
         double distance = this.mob.distanceTo(target);
         boolean sight = this.mob.hasLineOfSight(target);
         boolean netted = this.brain.isNetting(target);
@@ -68,6 +72,15 @@ public class SkeletonAttackGoal extends AnimationGoal<MutantSkeleton> {
             }
         }
         return false;
+    }
+
+    /** Llego ante alguien en creativo: atrapa la bengala y ruge igual, aunque luego no lo ataque. */
+    private boolean arriveOnly() {
+        if (this.brain.caught == null) return false;
+        Player viewer = this.mob.level().getNearestPlayer(this.mob.getX(), this.mob.getY(), this.mob.getZ(), 64.0, EntitySelector.NO_SPECTATORS);
+        this.attack = this.arrival;
+        this.attack.begin(viewer == null ? this.mob : viewer);
+        return true;
     }
 
     /** Sin nadie a quien atacar tambien va a buscar la pieza que le traen. */

@@ -185,7 +185,7 @@ public class PigHunter extends Monster {
             if (left % (left < 100 ? 6 : 20) == 0) this.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 1.2F, left < 100 ? 1.8F : 1.2F);
             if (left <= 0) {
                 this.entityData.set(BEACON, 0);
-                level.addFreshEntity(new Flare(level, this.position().add(0.0, 2.0, 0.0), this.pack));
+                level.addFreshEntity(new Flare(level, this.position().add(0.0, 2.0, 0.0), this.pack, false));
                 this.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 3.0F, 0.7F);
             }
         }
